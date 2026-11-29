@@ -479,6 +479,7 @@ import imagesLoaded from 'imagesloaded'
 import sauvegarde from './sauvegarde.js'
 import navOrdre from './navOrdre.js'
 import seiten from './seiten.js'
+import standard from './standard.json'
 import { lecteur, recupererDonneesLecteur, genererHtml, recupererRessource } from '@/lecteur'
 
 export default {
@@ -1134,6 +1135,8 @@ export default {
 			xhr.open('POST', window.location.href.split('?')[0] + 'inc/recuperer_donnees_dgs.php', true)
 			xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded')
 			xhr.send('dgs=' + encodeURIComponent(dgs) + (dgt && dgt !== '' ? '&dgt=' + encodeURIComponent(dgt) : '&mdp=' + encodeURIComponent(mdp)))
+		} else {
+			this.standardLaden(pageAAfficher)
 		}
 
 		this.audio = new Audio()
@@ -1277,6 +1280,40 @@ export default {
 				})
 			}
 			return panneaux
+		},
+		standardLaden (pageAAfficher) {
+			// Standardtafel des Medienzentrums MTK (src/standard.json); eigene Modul- und Schriftwahl hat Vorrang
+			const donnees = JSON.parse(JSON.stringify(standard))
+			const modulesEigene = localStorage.getItem('digiscreen_modules') ? this.modules : null
+			const fonteEigene = localStorage.getItem('digiscreen_fonte') ? this.fonte : null
+			const largeur = document.body.clientWidth
+			if (donnees.ecran && donnees.ecran.largeur > 0 && largeur > 0) {
+				// Waagrechte Lage an die Bildschirmbreite anpassen (z. B. Uhr bleibt rechts)
+				const f = largeur / donnees.ecran.largeur
+				donnees.panneaux.forEach((panneau) => {
+					panneau.x = panneau.x * f
+					if (panneau.position) {
+						panneau.position.x = panneau.position.x * f
+					}
+				})
+			}
+			this.chargerDonnees(donnees, pageAAfficher, true)
+			this.importTermine = false
+			if (modulesEigene) {
+				this.modules = modulesEigene
+			}
+			if (fonteEigene) {
+				this.fonte = fonteEigene
+			}
+			// Unveränderte Standardtafel nicht als Sitzung sichern
+			this.standardUnveraendert = true
+			const geaendert = () => {
+				this.standardUnveraendert = false
+				document.removeEventListener('pointerdown', geaendert, true)
+				document.removeEventListener('keydown', geaendert, true)
+			}
+			document.addEventListener('pointerdown', geaendert, true)
+			document.addEventListener('keydown', geaendert, true)
 		},
 		chargerDonnees (donneesDgs, pageAAfficher, langueImposee) {
 			this.modules = this.migrerModules(donneesDgs.modules)

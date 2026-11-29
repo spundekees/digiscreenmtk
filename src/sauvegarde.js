@@ -48,7 +48,8 @@ export default {
 			sauvegardeEmpreinte: '',
 			empreinteFichier: '',
 			debutModifications: 0,
-			rappelMasqueJusqua: 0
+			rappelMasqueJusqua: 0,
+			standardUnveraendert: false
 		}
 	},
 	watch: {
@@ -162,7 +163,7 @@ export default {
 			} catch {
 				return
 			}
-			if (!this.tafelHatInhalt(donnees)) {
+			if (this.standardUnveraendert || !this.tafelHatInhalt(donnees)) {
 				return
 			}
 			this.verifierRappel(texte)

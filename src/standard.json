@@ -1,0 +1,369 @@
+{
+	"pages": [
+		{
+			"fond": "./static/img/quadrillage.png",
+			"grille": {},
+			"annotations": {
+				"id": 0,
+				"items": []
+			},
+			"annotation": true
+		},
+		{
+			"fond": "./static/img/lineatur-haeuschen.svg",
+			"grille": {},
+			"annotations": {
+				"id": 0,
+				"items": []
+			},
+			"annotation": true
+		},
+		{
+			"fond": "./static/img/lavande.jpg",
+			"grille": {},
+			"annotations": {
+				"id": 0,
+				"items": []
+			},
+			"annotation": false
+		},
+		{
+			"fond": "./static/img/quadrillage-gris.png",
+			"grille": {},
+			"annotations": {
+				"id": 7,
+				"items": []
+			},
+			"annotation": true
+		}
+	],
+	"page": 3,
+	"panneaux": [
+		{
+			"page": 3,
+			"id": "panneau_1795985785282_dovyg",
+			"type": "des",
+			"mode": "lecture",
+			"statut": "",
+			"dimensions": {},
+			"position": {
+				"x": 16.75,
+				"y": 17
+			},
+			"contenu": {
+				"des": 2,
+				"type": "classique",
+				"nombreMin": 1,
+				"nombreMax": 99
+			},
+			"w": 30,
+			"h": 24,
+			"x": 16.75,
+			"y": 17,
+			"titre": "Würfel",
+			"echelle": 1
+		},
+		{
+			"page": 3,
+			"id": "panneau_1795985814495_mkovu",
+			"type": "horloge",
+			"statut": "",
+			"dimensions": {},
+			"position": {
+				"x": 1070,
+				"y": 31.0922
+			},
+			"contenu": {
+				"affichageSecondes": "non"
+			},
+			"w": 40,
+			"h": 43.6,
+			"x": 1070,
+			"y": 31.0922,
+			"titre": "Uhr",
+			"echelle": 0.5843874007936507
+		},
+		{
+			"page": 3,
+			"id": "panneau_1795985849580_urysf",
+			"type": "calendrier",
+			"statut": "",
+			"dimensions": {},
+			"position": {
+				"x": 1069.484375,
+				"y": 300.2109375
+			},
+			"contenu": "",
+			"w": 40,
+			"h": 34,
+			"x": 1069.484375,
+			"y": 300.2109375,
+			"titre": "Kalender",
+			"echelle": 0.57919921875
+		},
+		{
+			"page": 3,
+			"id": "panneau_1795986387335_hrycr",
+			"type": "lien",
+			"mode": "lecture",
+			"statut": "min",
+			"dimensions": {
+				"w": 22,
+				"h": 20,
+				"x": 402.441,
+				"y": 103.586
+			},
+			"position": {
+				"x": 20.6793,
+				"y": 258.238
+			},
+			"contenu": {
+				"lien": "https://medienzentrum-mtk.de",
+				"titreLien": "MZ",
+				"icone": "defaut"
+			},
+			"w": 22,
+			"h": 20,
+			"x": 20.6793,
+			"y": 258.238,
+			"titre": "MZ",
+			"echelle": 1
+		},
+		{
+			"page": 3,
+			"id": "panneau_1795986478769_zqcyn",
+			"type": "codeqr",
+			"mode": "lecture",
+			"statut": "min",
+			"dimensions": {
+				"w": 30,
+				"h": 38,
+				"x": 514,
+				"y": 183.25
+			},
+			"position": {
+				"x": 22.0117,
+				"y": 308.281
+			},
+			"contenu": "https://medienzentrum-mtk.de",
+			"w": 30,
+			"h": 38,
+			"x": 22.0117,
+			"y": 308.281,
+			"titre": "QR Code",
+			"echelle": 1
+		},
+		{
+			"page": 3,
+			"id": "panneau_1795986523398_qaadn",
+			"type": "chrono",
+			"statut": "min",
+			"dimensions": {
+				"w": 40,
+				"h": 29,
+				"x": 460,
+				"y": 259.75
+			},
+			"position": {
+				"x": 21.8945,
+				"y": 358.262
+			},
+			"contenu": {
+				"affichageHeures": "non",
+				"affichageMillisecondes": "non"
+			},
+			"w": 40,
+			"h": 29,
+			"x": 21.8945,
+			"y": 358.262,
+			"titre": "Timer",
+			"echelle": 1
+		},
+		{
+			"page": 3,
+			"id": "panneau_1795986556273_kwgzt",
+			"type": "rebours",
+			"mode": "edition",
+			"statut": "min",
+			"dimensions": {
+				"w": 44,
+				"h": 32,
+				"x": 478,
+				"y": 246.25
+			},
+			"position": {
+				"x": 26.0156,
+				"y": 410.082
+			},
+			"contenu": {
+				"heures": 0,
+				"minutes": "3",
+				"secondes": 0,
+				"affichageHeures": "non",
+				"affichageCercle": "oui",
+				"effetsSonores": "oui",
+				"son": "bip"
+			},
+			"w": 44,
+			"h": 32,
+			"x": 26.0156,
+			"y": 410.082,
+			"titre": "Countdown",
+			"echelle": 1
+		},
+		{
+			"page": 3,
+			"id": "panneau_1795986692091_dmpbv",
+			"type": "iframe",
+			"mode": "lecture",
+			"statut": "min",
+			"dimensions": {
+				"w": 41.495666666666665,
+				"h": 36.849000000000004,
+				"x": 26.3229,
+				"y": 449.778
+			},
+			"position": {
+				"x": 22.8935,
+				"y": 456.778
+			},
+			"contenu": {
+				"lien": "https://learningapps.org/watch?app=1483430",
+				"iframe": "https://LearningApps.org/watch?id=pin31ucp501"
+			},
+			"w": 41.495666666666665,
+			"h": 3,
+			"x": 22.8935,
+			"y": 456.778,
+			"titre": "Learningapps eingebetteter Inhalt"
+		},
+		{
+			"page": 3,
+			"id": "panneau_1795986877266_utgrf",
+			"type": "humeur",
+			"mode": "lecture",
+			"statut": "min",
+			"dimensions": {
+				"w": 64.81511111111111,
+				"h": 34.829,
+				"x": 469.745,
+				"y": 264.609
+			},
+			"position": {
+				"x": 26.0436,
+				"y": 555.441
+			},
+			"contenu": {
+				"texte": "Thomas,Peter,Petra,Hans",
+				"nombreColonnes": 5,
+				"colonnes": [
+					{
+						"humeur": "tres-content",
+						"libelle": ""
+					},
+					{
+						"humeur": "content",
+						"libelle": ""
+					},
+					{
+						"humeur": "triste",
+						"libelle": "Gut"
+					},
+					{
+						"humeur": "en-pleurs",
+						"libelle": ""
+					},
+					{
+						"humeur": "en-colere",
+						"libelle": ""
+					}
+				],
+				"fleches": "non",
+				"etiquettesBas": "non",
+				"zones": [
+					[
+						"Peter",
+						"Petra",
+						"Hans"
+					],
+					[
+						"Thomas"
+					],
+					[],
+					[],
+					[],
+					[]
+				]
+			},
+			"w": 64.81511111111111,
+			"h": 3,
+			"x": 26.0436,
+			"y": 555.441,
+			"titre": "Stimmungsbarometer"
+		},
+		{
+			"page": 3,
+			"id": "panneau_1795987160728_cbrix",
+			"type": "sonometre",
+			"statut": "min",
+			"dimensions": {
+				"w": 40,
+				"h": 32,
+				"x": 496,
+				"y": 246.25
+			},
+			"position": {
+				"x": 26.6914,
+				"y": 505.57
+			},
+			"contenu": "",
+			"w": 40,
+			"h": 32,
+			"x": 26.6914,
+			"y": 505.57,
+			"titre": "Lautstärke",
+			"echelle": 1
+		}
+	],
+	"modules": [
+		"codeqr",
+		"texte",
+		"image",
+		"galerie",
+		"document",
+		"audio",
+		"enregistrement",
+		"video",
+		"lien",
+		"iframe",
+		"nuage",
+		"mot-mystere",
+		"tirage-texte",
+		"tirage-nombre",
+		"tirage-image",
+		"histoire",
+		"plateau",
+		"des",
+		"feu",
+		"modalites",
+		"groupes",
+		"humeur",
+		"chrono",
+		"rebours",
+		"sablier",
+		"horloge-modulable",
+		"horloge",
+		"calendrier",
+		"sonometre",
+		"retroaction",
+		"grille"
+	],
+	"langue": "de",
+	"nav": true,
+	"lectureSeule": false,
+	"ecran": {
+		"largeur": 1352,
+		"hauteur": 658.5
+	},
+	"fonte": "Andika"
+}
