@@ -627,5 +627,15 @@
 	"bilderPersonenHinweis": "Touchez le cercle pour choisir une image pour la personne. L'image reste sur cet appareil.",
 	"bildWaehlen": "Choisir une image pour {name}",
 	"bildEntfernen": "Supprimer l'image de {name}",
-	"bilderPersonenLeer": "Saisissez des noms ci-dessus. Vous pourrez ensuite choisir une image pour chaque personne ici."
+	"bilderPersonenLeer": "Saisissez des noms ci-dessus. Vous pourrez ensuite choisir une image pour chaque personne ici.",
+	"bildFuer": "Image pour {name}",
+	"bildDatei": "Choisir un fichier",
+	"bildKamera": "Prendre une photo",
+	"ausschnittWaehlen": "Choisir le cadrage",
+	"ausschnittHinweis": "Déplacez l'image avec le doigt ou la souris, agrandissez-la avec le curseur.",
+	"ausschnittGroesse": "Taille du cadrage",
+	"uebernehmen": "Appliquer",
+	"ausloesen": "Déclencher",
+	"kameraWechseln": "Changer de caméra",
+	"kameraNichtVerfuegbar": "Caméra non disponible. Veuillez autoriser l'accès dans le navigateur."
 }

@@ -627,5 +627,15 @@
 	"bilderPersonenHinweis": "Dodirni krug za odabir slike za osobu. Slika ostaje na ovom uređaju.",
 	"bildWaehlen": "Odaberi sliku za {name}",
 	"bildEntfernen": "Ukloni sliku za {name}",
-	"bilderPersonenLeer": "Gore upiši imena. Zatim ovdje možeš odabrati sliku za svaku osobu."
+	"bilderPersonenLeer": "Gore upiši imena. Zatim ovdje možeš odabrati sliku za svaku osobu.",
+	"bildFuer": "Slika za {name}",
+	"bildDatei": "Odaberi datoteku",
+	"bildKamera": "Snimi fotografiju",
+	"ausschnittWaehlen": "Odaberi isječak",
+	"ausschnittHinweis": "Pomakni sliku prstom ili mišem, povećaj je klizačem.",
+	"ausschnittGroesse": "Veličina isječka",
+	"uebernehmen": "Primijeni",
+	"ausloesen": "Okini",
+	"kameraWechseln": "Promijeni kameru",
+	"kameraNichtVerfuegbar": "Kamera nije dostupna. Dopusti pristup u pregledniku."
 }

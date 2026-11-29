@@ -627,5 +627,15 @@
 	"bilderPersonenHinweis": "Tocca il cerchio per scegliere un'immagine per la persona. L'immagine resta su questo dispositivo.",
 	"bildWaehlen": "Scegli un'immagine per {name}",
 	"bildEntfernen": "Rimuovi l'immagine di {name}",
-	"bilderPersonenLeer": "Inserisci i nomi sopra. Poi potrai scegliere qui un'immagine per ogni persona."
+	"bilderPersonenLeer": "Inserisci i nomi sopra. Poi potrai scegliere qui un'immagine per ogni persona.",
+	"bildFuer": "Immagine per {name}",
+	"bildDatei": "Scegli file",
+	"bildKamera": "Scatta foto",
+	"ausschnittWaehlen": "Scegli il ritaglio",
+	"ausschnittHinweis": "Sposta l'immagine con il dito o il mouse, ingrandiscila con il cursore.",
+	"ausschnittGroesse": "Dimensione del ritaglio",
+	"uebernehmen": "Applica",
+	"ausloesen": "Scatta",
+	"kameraWechseln": "Cambia fotocamera",
+	"kameraNichtVerfuegbar": "Fotocamera non disponibile. Consenti l'accesso nel browser."
 }

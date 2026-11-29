@@ -627,5 +627,15 @@
 	"bilderPersonenHinweis": "Tik op de cirkel om een afbeelding voor de persoon te kiezen. De afbeelding blijft op dit apparaat.",
 	"bildWaehlen": "Afbeelding kiezen voor {name}",
 	"bildEntfernen": "Afbeelding van {name} verwijderen",
-	"bilderPersonenLeer": "Vul hierboven namen in. Daarna kun je hier voor elke persoon een afbeelding kiezen."
+	"bilderPersonenLeer": "Vul hierboven namen in. Daarna kun je hier voor elke persoon een afbeelding kiezen.",
+	"bildFuer": "Afbeelding voor {name}",
+	"bildDatei": "Bestand kiezen",
+	"bildKamera": "Foto maken",
+	"ausschnittWaehlen": "Uitsnede kiezen",
+	"ausschnittHinweis": "Verschuif de afbeelding met je vinger of de muis, vergroot met de schuifregelaar.",
+	"ausschnittGroesse": "Grootte van de uitsnede",
+	"uebernehmen": "Overnemen",
+	"ausloesen": "Afdrukken",
+	"kameraWechseln": "Camera wisselen",
+	"kameraNichtVerfuegbar": "Camera niet beschikbaar. Sta toegang toe in de browser."
 }

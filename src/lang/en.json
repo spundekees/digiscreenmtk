@@ -627,5 +627,15 @@
 	"bilderPersonenHinweis": "Tap the circle to choose a picture for the person. The picture stays on this device.",
 	"bildWaehlen": "Choose picture for {name}",
 	"bildEntfernen": "Remove picture of {name}",
-	"bilderPersonenLeer": "Enter names above. Then you can choose a picture for each person here."
+	"bilderPersonenLeer": "Enter names above. Then you can choose a picture for each person here.",
+	"bildFuer": "Picture for {name}",
+	"bildDatei": "Choose file",
+	"bildKamera": "Take photo",
+	"ausschnittWaehlen": "Choose section",
+	"ausschnittHinweis": "Move the picture with your finger or mouse, enlarge it with the slider.",
+	"ausschnittGroesse": "Size of the section",
+	"uebernehmen": "Apply",
+	"ausloesen": "Take picture",
+	"kameraWechseln": "Switch camera",
+	"kameraNichtVerfuegbar": "Camera not available. Please allow access in the browser."
 }

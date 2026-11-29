@@ -627,5 +627,15 @@
 	"bilderPersonenHinweis": "Ukitu zirkulua pertsonarentzako irudi bat aukeratzeko. Irudia gailu honetan geratzen da.",
 	"bildWaehlen": "Aukeratu irudia: {name}",
 	"bildEntfernen": "Kendu irudia: {name}",
-	"bilderPersonenLeer": "Idatzi izenak goian. Gero hemen pertsona bakoitzarentzako irudi bat aukera dezakezu."
+	"bilderPersonenLeer": "Idatzi izenak goian. Gero hemen pertsona bakoitzarentzako irudi bat aukera dezakezu.",
+	"bildFuer": "{name}(r)entzako irudia",
+	"bildDatei": "Aukeratu fitxategia",
+	"bildKamera": "Atera argazkia",
+	"ausschnittWaehlen": "Aukeratu zatia",
+	"ausschnittHinweis": "Mugitu irudia hatzarekin edo saguarekin, handitu graduatzailearekin.",
+	"ausschnittGroesse": "Zatiaren tamaina",
+	"uebernehmen": "Aplikatu",
+	"ausloesen": "Atera",
+	"kameraWechseln": "Aldatu kamera",
+	"kameraNichtVerfuegbar": "Kamera ez dago erabilgarri. Baimendu sarbidea nabigatzailean."
 }

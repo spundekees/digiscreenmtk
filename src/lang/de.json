@@ -627,5 +627,15 @@
 	"bilderPersonenHinweis": "Auf den Kreis tippen, um ein Bild für die Person zu wählen. Das Bild bleibt auf diesem Gerät.",
 	"bildWaehlen": "Bild für {name} wählen",
 	"bildEntfernen": "Bild von {name} entfernen",
-	"bilderPersonenLeer": "Trage oben Namen ein. Danach kannst du hier für jede Person ein Bild wählen."
+	"bilderPersonenLeer": "Trage oben Namen ein. Danach kannst du hier für jede Person ein Bild wählen.",
+	"bildFuer": "Bild für {name}",
+	"bildDatei": "Datei wählen",
+	"bildKamera": "Foto aufnehmen",
+	"ausschnittWaehlen": "Ausschnitt wählen",
+	"ausschnittHinweis": "Bild mit dem Finger oder der Maus verschieben, mit dem Regler vergrößern.",
+	"ausschnittGroesse": "Größe des Ausschnitts",
+	"uebernehmen": "Übernehmen",
+	"ausloesen": "Auslösen",
+	"kameraWechseln": "Kamera wechseln",
+	"kameraNichtVerfuegbar": "Kamera nicht verfügbar. Bitte den Zugriff im Browser erlauben."
 }

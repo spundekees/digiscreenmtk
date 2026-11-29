@@ -19,7 +19,7 @@
 							<button type="button" class="bild-entfernen" :title="$t('bildEntfernen', { name: personne })" :aria-label="$t('bildEntfernen', { name: personne })" @click="bildEntfernen(personne)" v-if="bilder[personne]"><i class="material-icons" aria-hidden="true">close</i></button>
 						</li>
 					</ul>
-					<input :id="'bild_personne_' + id" type="file" accept="image/jpeg,image/png,image/gif,image/webp" style="display: none" @change="bildGewaehlt">
+					<BildAuswahl :name="bildFuer" @fertig="bildFertig" @abbrechen="bildAuswahlSchliessen" v-if="bildFuer !== ''" />
 				</template>
 				<label :id="'groupe_colonnes_' + id" class="libelle-option">{{ $t('nombreColonnes') }}</label>
 				<div class="choix" role="radiogroup" :aria-labelledby="'groupe_colonnes_' + id">
@@ -107,6 +107,7 @@
 import JsPanel from '@/components/jspanel.vue'
 import { VueDraggableNext } from 'vue-draggable-next'
 import Panneau from '@/panneau'
+import BildAuswahl from '@/components/humeur/BildAuswahl.vue'
 
 const humeurs = {
 	'soleil': 'humeurSoleil',
@@ -127,6 +128,7 @@ export default {
 	name: 'PHumeur',
 	components: {
 		JsPanel,
+		BildAuswahl,
 		draggable: VueDraggableNext
 	},
 	props: {
@@ -311,44 +313,21 @@ export default {
 			return bilder
 		},
 		bildWaehlen (personne) {
+			this.bildFokus = document.activeElement
 			this.bildFuer = personne
-			const input = document.querySelector('#bild_personne_' + this.id)
-			if (input) {
-				input.value = ''
-				input.click()
-			}
 		},
 		bildEntfernen (personne) {
 			const bilder = { ...this.bilder }
 			delete bilder[personne]
 			this.bilder = bilder
 		},
-		bildGewaehlt (event) {
-			const fichier = event.target.files[0]
-			const personne = this.bildFuer
-			if (!fichier || !personne || !fichier.type.startsWith('image/')) {
-				return
-			}
-			const url = URL.createObjectURL(fichier)
-			const image = new Image()
-			image.onload = () => {
-				// Quadratischer Ausschnitt aus der Mitte, klein gerechnet (spart Platz in der Tafeldatei)
-				const seite = Math.min(image.naturalWidth, image.naturalHeight)
-				const groesse = Math.min(192, seite)
-				const canvas = document.createElement('canvas')
-				canvas.width = groesse
-				canvas.height = groesse
-				const ctx = canvas.getContext('2d')
-				ctx.fillStyle = '#fff'
-				ctx.fillRect(0, 0, groesse, groesse)
-				ctx.drawImage(image, (image.naturalWidth - seite) / 2, (image.naturalHeight - seite) / 2, seite, seite, 0, 0, groesse, groesse)
-				URL.revokeObjectURL(url)
-				this.bilder = { ...this.bilder, [personne]: canvas.toDataURL('image/jpeg', 0.85) }
-			}
-			image.onerror = () => {
-				URL.revokeObjectURL(url)
-			}
-			image.src = url
+		bildFertig (bild) {
+			this.bilder = { ...this.bilder, [this.bildFuer]: bild }
+			this.bildAuswahlSchliessen()
+		},
+		bildAuswahlSchliessen () {
+			this.bildFuer = ''
+			this.$nextTick(() => this.bildFokus?.focus?.())
 		},
 		televerserTxt (event) {
 			const fichier = event.target.files[0]

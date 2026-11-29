@@ -627,5 +627,15 @@
 	"bilderPersonenHinweis": "Toca el círculo para elegir una imagen para la persona. La imagen se queda en este dispositivo.",
 	"bildWaehlen": "Elegir imagen para {name}",
 	"bildEntfernen": "Quitar la imagen de {name}",
-	"bilderPersonenLeer": "Escribe nombres arriba. Después podrás elegir aquí una imagen para cada persona."
+	"bilderPersonenLeer": "Escribe nombres arriba. Después podrás elegir aquí una imagen para cada persona.",
+	"bildFuer": "Imagen para {name}",
+	"bildDatei": "Elegir archivo",
+	"bildKamera": "Hacer foto",
+	"ausschnittWaehlen": "Elegir encuadre",
+	"ausschnittHinweis": "Mueve la imagen con el dedo o el ratón y amplíala con el control deslizante.",
+	"ausschnittGroesse": "Tamaño del encuadre",
+	"uebernehmen": "Aplicar",
+	"ausloesen": "Disparar",
+	"kameraWechseln": "Cambiar cámara",
+	"kameraNichtVerfuegbar": "Cámara no disponible. Permite el acceso en el navegador."
 }
