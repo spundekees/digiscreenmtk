@@ -74,7 +74,7 @@ export default {
 				}
 			}
 			// Winkelband
-			const Rb = h * 0.72 // Außenkante des Bandes
+			const Rb = Math.min(h * 0.68, h * Math.SQRT1_2 - u * 0.5) // Außenkante des Bandes: bleibt innerhalb der Schenkel (Abstand bei 45° = h/√2) und ihrer Gradstriche
 			const lb = Math.min(u * 0.62, Rb * 0.13) // Breite des Bandes
 			const Ri = Rb - lb // Innenkante
 			const Rt = Ri - lb * 1.05 // Bogen der feinen Gradstriche

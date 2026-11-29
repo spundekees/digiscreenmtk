@@ -353,7 +353,7 @@
 				<template v-for="e in materielListe" :key="e.motif">
 				<span class="materiel-trenner" v-if="e.motif === 'muenze-1ct'" />
 				<button type="button" class="materiel-teil" :title="titreMateriel(e)" :aria-label="titreMateriel(e)" @pointerdown="materielGesteDebut($event, e)" @keydown.enter.prevent="materielPlacer(e, dimensionsCanva.w / 2, dimensionsCanva.h / 2)" @keydown.space.prevent="materielPlacer(e, dimensionsCanva.w / 2, dimensionsCanva.h / 2)">
-					<img :src="e.src" alt="" draggable="false" :style="{ width: (materielMenu === 'dienes' ? Math.min(e.w, 64) * (e.w >= e.h ? 1 : e.w / e.h) : (e.motif.startsWith('schein') ? 64 : e.w * 0.58)) + 'px' }">
+					<img :src="e.src" alt="" draggable="false" :style="{ width: Math.round(materielMenu === 'dienes' ? e.w * 0.3 : (e.motif.startsWith('schein') ? 48 : e.w * 0.34)) + 'px' }">
 				</button>
 				</template>
 			</div>
