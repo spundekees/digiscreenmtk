@@ -38,9 +38,13 @@
 					<path :d="geoDessin.paralleles" class="geo-paralleles" />
 					<path :d="geoDessin.demiParalleles" class="geo-paralleles demi" />
 					<path :d="geoDessin.axe" class="geo-axe" />
+					<path :d="geoDessin.rayons" class="geo-rayons" />
+					<path :d="geoDessin.bande" class="geo-bande" />
+					<path :d="geoDessin.raute" class="geo-bande geo-raute" />
 					<path :d="geoDessin.arcs" class="geo-arc" />
 					<path :d="geoDessin.traits" class="geo-traits" />
-					<text v-for="(t, i) in geoDessin.textes" :key="'gt' + i" :x="t.x" :y="t.y" :font-size="t.taille" :class="t.classe" text-anchor="middle" dominant-baseline="central">{{ t.texte }}</text>
+					<path :d="geoDessin.fins" class="geo-traits" />
+					<text v-for="(t, i) in geoDessin.textes" :key="'gt' + i" :x="t.x" :y="t.y" :font-size="t.taille" :class="t.classe" :transform="t.rot !== undefined ? 'rotate(' + t.rot + ' ' + t.x + ' ' + t.y + ')' : null" text-anchor="middle" dominant-baseline="central">{{ t.texte }}</text>
 					<text class="geo-winkel" x="0" :y="geoDessin.yAngle" :font-size="geoDessin.tailleAngle" text-anchor="middle" dominant-baseline="central">{{ geoTexteAngle }}</text>
 					<polygon class="geo-corps" :points="geoCorpsPoints" @pointerdown="geoGesteDebut($event, 'deplacer')">
 						<title>{{ $t('geoVerschieben') }}</title>
@@ -99,6 +103,9 @@
 					<path class="uhr-striche" :d="uhrDessin(u.r).striche" :stroke-width="Math.max(1, u.r * 0.008)" />
 					<path class="uhr-striche" :d="uhrDessin(u.r).dicke" :stroke-width="Math.max(2, u.r * 0.022)" />
 					<text v-for="z in uhrDessin(u.r).zahlen" :key="'z' + z.t" class="uhr-zahl" :x="z.x" :y="z.y" :font-size="u.r * 0.19" text-anchor="middle" dominant-baseline="central">{{ z.t }}</text>
+					<template v-if="u.mitMin !== false">
+						<text v-for="z in uhrDessin(u.r).minuten" :key="'m' + z.t" class="uhr-zahl-minute" :x="z.x" :y="z.y" :font-size="u.r * 0.095" text-anchor="middle" dominant-baseline="central">{{ z.t }}</text>
+					</template>
 					<template v-if="u.mit24">
 						<text v-for="z in uhrDessin(u.r).rot" :key="'r' + z.t" class="uhr-zahl-rot" :x="z.x" :y="z.y" :font-size="u.r * 0.1" text-anchor="middle" dominant-baseline="central">{{ z.t }}</text>
 					</template>
@@ -121,7 +128,12 @@
 						<circle r="16" fill="#fff" stroke="#d0021b" stroke-width="1.5" />
 						<path d="M-5.5 -5.5L5.5 5.5M5.5 -5.5L-5.5 5.5" stroke="#d0021b" stroke-width="2.2" stroke-linecap="round" />
 					</g>
-					<g class="uhr-griff" :transform="'translate(0 ' + (u.r + 26) + ')'" role="switch" tabindex="0" :aria-checked="u.mit24 ? 'true' : 'false'" :aria-label="$t('uhr24')" @pointerdown.stop.prevent @click="uhrUmschalten24(u)" @keydown.enter.prevent="uhrUmschalten24(u)" @keydown.space.prevent="uhrUmschalten24(u)">
+					<g class="uhr-griff" :transform="'translate(-40 ' + (u.r * (u.mitMin !== false ? 1.2 : 1) + 26) + ')'" role="switch" tabindex="0" :aria-checked="u.mitMin !== false ? 'true' : 'false'" :aria-label="$t('uhrMinutenZahlen')" @pointerdown.stop.prevent @click="uhrUmschaltenMinuten(u)" @keydown.enter.prevent="uhrUmschaltenMinuten(u)" @keydown.space.prevent="uhrUmschaltenMinuten(u)">
+						<title>{{ $t('uhrMinutenZahlen') }}</title>
+						<rect x="-34" y="-14" width="68" height="28" rx="14" :fill="u.mitMin !== false ? '#e3ecf8' : '#fff'" stroke="#2e63ae" stroke-width="1.5" />
+						<text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#2e63ae" :text-decoration="u.mitMin !== false ? '' : 'line-through'">5–60</text>
+					</g>
+					<g class="uhr-griff" :transform="'translate(40 ' + (u.r * (u.mitMin !== false ? 1.2 : 1) + 26) + ')'" role="switch" tabindex="0" :aria-checked="u.mit24 ? 'true' : 'false'" :aria-label="$t('uhr24')" @pointerdown.stop.prevent @click="uhrUmschalten24(u)" @keydown.enter.prevent="uhrUmschalten24(u)" @keydown.space.prevent="uhrUmschalten24(u)">
 						<title>{{ $t('uhr24') }}</title>
 						<rect x="-34" y="-14" width="68" height="28" rx="14" :fill="u.mit24 ? '#ffe5e5' : '#fff'" stroke="#d0021b" stroke-width="1.5" />
 						<text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#d0021b" :text-decoration="u.mit24 ? '' : 'line-through'">13–0</text>

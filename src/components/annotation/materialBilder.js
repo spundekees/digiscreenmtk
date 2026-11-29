@@ -153,7 +153,6 @@ export const KATALOG = {
 	dienes: [
 		{ motif: 'dienes-1', titre: 'einer', ...dienes(1, 1, 1) },
 		{ motif: 'dienes-10', titre: 'zehner', ...dienes(1, 10, 1) },
-		{ motif: 'dienes-10q', titre: 'zehnerQuer', ...dienes(10, 1, 1) },
 		{ motif: 'dienes-100', titre: 'hunderter', ...dienes(10, 10, 1) },
 		{ motif: 'dienes-1000', titre: 'tausender', ...dienes(10, 10, 10) }
 	]

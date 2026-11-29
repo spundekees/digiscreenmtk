@@ -57,8 +57,22 @@
 }
 
 #annotation #geodreieck .geo-paralleles.demi {
-	stroke-opacity: 0.35;
-	stroke-dasharray: 5 4;
+	stroke-opacity: 0.3;
+}
+
+#annotation #geodreieck .geo-bande {
+	fill: rgba(222, 200, 20, 0.82);
+	stroke: rgba(150, 130, 0, 0.7);
+	stroke-width: 0.8;
+	pointer-events: none;
+}
+
+#annotation #geodreieck .geo-rayons {
+	stroke: #1f3f6e;
+	stroke-opacity: 0.55;
+	stroke-width: 0.8;
+	fill: none;
+	pointer-events: none;
 }
 
 #annotation #geodreieck .geo-axe {
@@ -80,16 +94,23 @@
 }
 
 #annotation #geodreieck text.geo-par {
-	fill: #7a8db3;
+	fill: #1f3f6e;
 	font-weight: 600;
+	stroke: rgba(240, 246, 253, 0.95);
+	stroke-width: 4px;
+	paint-order: stroke;
 }
 
 #annotation #geodreieck text.geo-grad {
 	font-weight: 700;
 }
 
+#annotation #geodreieck text.geo-grad {
+	fill: #1d1d1d;
+}
+
 #annotation #geodreieck text.geo-grad-int {
-	fill: #c8102e;
+	fill: #1f3f6e;
 	font-weight: 500;
 }
 

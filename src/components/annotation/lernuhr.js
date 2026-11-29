@@ -1,5 +1,5 @@
 // Lernuhren für die Annotation (Medienzentrum MTK):
-// Ziffern 1–12, darunter klein und rot 13–0 (je Uhr ausblendbar). Stunden- und Minutenzeiger sind
+// Ziffern 1–12, darunter klein und rot 13–0, außen die Minuten 5–60 (beides je Uhr ausblendbar). Stunden- und Minutenzeiger sind
 // gekoppelt („geared“): Wird der Minutenzeiger gedreht, läuft der Stundenzeiger passend mit und umgekehrt.
 // Jede Uhr ist ein Annotations-Objekt (objet 'uhr'): beliebig viele, mit der Tafel gespeichert,
 // Rückgängig/Wiederholen, Verschieben und Skalieren mit dem Hintergrund.
@@ -51,12 +51,14 @@ export default {
 			}
 			const zahlen = []
 			const rot = []
+			const minuten = []
 			for (let h = 1; h <= 12; h++) {
 				const a = h * 30 * Math.PI / 180
 				zahlen.push({ t: String(h), x: Math.sin(a) * r * 0.74, y: -Math.cos(a) * r * 0.74 })
 				rot.push({ t: String(h === 12 ? 0 : h + 12), x: Math.sin(a) * r * 0.53, y: -Math.cos(a) * r * 0.53 })
+				minuten.push({ t: String(h * 5), x: Math.sin(a) * r * 1.12, y: -Math.cos(a) * r * 1.12 })
 			}
-			dessins[r] = { striche, dicke, zahlen, rot }
+			dessins[r] = { striche, dicke, zahlen, rot, minuten }
 			return dessins[r]
 		},
 		uhrWinkelMinute (u) {
@@ -78,7 +80,7 @@ export default {
 			const versatz = (this.uhren.length % 4) * Math.round(r * 0.6)
 			const jetzt = new Date()
 			this.id++
-			this.items.push({ name: 'uhr_' + this.id, objet: 'uhr', x: Math.round(w / 2 + versatz), y: Math.round(h / 2 + versatz), r: r, m: jetzt.getHours() * 60 + jetzt.getMinutes(), mit24: true })
+			this.items.push({ name: 'uhr_' + this.id, objet: 'uhr', x: Math.round(w / 2 + versatz), y: Math.round(h / 2 + versatz), r: r, m: jetzt.getHours() * 60 + jetzt.getMinutes(), mit24: true, mitMin: true })
 			this.enregistrer()
 		},
 		uhrEntfernen (u) {
@@ -87,6 +89,10 @@ export default {
 		},
 		uhrUmschalten24 (u) {
 			u.mit24 = !u.mit24
+			this.enregistrer()
+		},
+		uhrUmschaltenMinuten (u) {
+			u.mitMin = u.mitMin === false
 			this.enregistrer()
 		},
 		uhrWinkel (u, p) {

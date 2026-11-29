@@ -126,6 +126,13 @@
 	pointer-events: none;
 }
 
+#annotation #lernuhr .uhr-zahl-minute {
+	font-family: Andika, Arial, sans-serif;
+	font-weight: 700;
+	fill: #2e63ae;
+	pointer-events: none;
+}
+
 #annotation #lernuhr .uhr-zeiger {
 	pointer-events: auto;
 	cursor: grab;

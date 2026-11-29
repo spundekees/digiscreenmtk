@@ -48,74 +48,119 @@ export default {
 			return (-xb) + ',' + (-d) + ' ' + xb + ',' + (-d) + ' 0,' + ya
 		},
 		geoDessin () {
+			// Gestaltung nach dem Vorbild eines klassischen Geodreiecks (Medienzentrum MTK):
+			// cm/mm-Skala auf der langen Kante, Gradeinteilung auf den kurzen Kanten, gelbes Winkelband mit Gradzahlen 10–170 außen und gegenläufig innen,
+			// Raute bei 90°, feine Gradstriche, Hilfslinien zu den Kanten, Parallelen im Abstand von 0,5 cm.
 			const u = this.zirkelPxParCm
 			const h = this.geoL / 2
 			const f = (v) => Math.round(v * 100) / 100
 			let traits = ''
+			let fins = ''
 			let paralleles = ''
 			let demiParalleles = ''
 			let arcs = ''
+			let rayons = ''
 			const textes = []
+			const longueurTrait = (n) => n % 10 === 0 ? u * 0.26 : (n % 5 === 0 ? u * 0.18 : u * 0.1)
 			// cm-Skala auf der langen Kante, Striche nach oben ins Dreieck
 			const mmMax = Math.floor((h - u * 0.15) / (u / 10))
 			for (let m = -mmMax; m <= mmMax; m++) {
 				const x = m * u / 10
-				const l = m % 10 === 0 ? u * 0.26 : (m % 5 === 0 ? u * 0.18 : u * 0.1)
+				const l = longueurTrait(m)
 				if (Math.abs(x) + l > h - 2) continue
 				traits += 'M' + f(x) + ' 0V' + f(-l)
 				if (m % 10 === 0 && Math.abs(x) <= h - u * 0.75) {
-					textes.push({ x: x, y: -u * 0.5, taille: Math.max(10, u * 0.24), texte: String(Math.abs(m / 10)), classe: 'geo-cm' })
+					textes.push({ x: x, y: -u * 0.45, taille: Math.max(10, u * 0.24), texte: String(Math.abs(m / 10)), classe: 'geo-cm' })
 				}
 			}
-			// Parallelen: ganze cm durchgezogen (beschriftet), halbe cm gestrichelt
-			for (let k = 1; k * u / 2 < h - u * 0.4; k++) {
-				const y = k * u / 2
-				const x = h - y - 2
-				if (x < u * 0.2) continue
-				const ligne = 'M' + f(-x) + ' ' + f(-y) + 'H' + f(x)
-				if (k % 2 === 0) {
-					paralleles += ligne
-					if (h - y > u * 1.2) {
-						textes.push({ x: -(h - y) + u * 0.45, y: -y - u * 0.17, taille: Math.max(9, u * 0.19), texte: String(k / 2), classe: 'geo-par' })
-					}
-				} else {
-					demiParalleles += ligne
-				}
+			// Winkelband
+			const Rb = h * 0.72 // Außenkante des Bandes
+			const lb = Math.min(u * 0.62, Rb * 0.13) // Breite des Bandes
+			const Ri = Rb - lb // Innenkante
+			const Rt = Ri - lb * 1.05 // Bogen der feinen Gradstriche
+			const r0 = Math.min(u * 0.6, Rt * 0.18)
+			const bogen = (rr, a0, a1) => {
+				const p0 = [Math.cos(a0) * rr, -Math.sin(a0) * rr]
+				const p1 = [Math.cos(a1) * rr, -Math.sin(a1) * rr]
+				return [p0, p1]
 			}
-			// Winkelmesser: großer Halbkreis um den Nullpunkt
-			const R = h * 0.67
-			const r0 = Math.min(u * 0.8, R * 0.2)
-			// Halbkreise enden knapp innerhalb des Randes (nicht auf/über der Messkante)
+			// Band von 3° bis 177° als gefüllte Fläche
+			const a0 = 3 * Math.PI / 180
+			const a1 = 177 * Math.PI / 180
+			const [o0, o1] = bogen(Rb, a0, a1)
+			const [i1, i0] = bogen(Ri, a1, a0)
+			const bande = 'M' + f(o0[0]) + ' ' + f(o0[1]) + 'A' + f(Rb) + ' ' + f(Rb) + ' 0 0 0 ' + f(o1[0]) + ' ' + f(o1[1]) +
+				'L' + f(i1[0]) + ' ' + f(i1[1]) + 'A' + f(Ri) + ' ' + f(Ri) + ' 0 0 1 ' + f(i0[0]) + ' ' + f(i0[1]) + 'Z'
+			// Bogen für die Gradstriche und kleiner Mittelkreis
 			const ein = 2.5
 			const demiCercle = (rr) => {
 				const x = Math.sqrt(Math.max(rr * rr - ein * ein, 0))
 				return 'M' + f(x) + ' ' + f(-ein) + 'A' + f(rr) + ' ' + f(rr) + ' 0 0 0 ' + f(-x) + ' ' + f(-ein)
 			}
-			arcs += demiCercle(R) + demiCercle(r0)
-			// 0° und 180° fallen mit der Messkante zusammen – dort keine eigenen Striche
+			arcs += demiCercle(Rt) + demiCercle(r0)
 			for (let g = 1; g <= 179; g++) {
 				const a = g * Math.PI / 180
 				const c = Math.cos(a)
 				const sn = -Math.sin(a)
-				const l = g % 10 === 0 ? u * 0.26 : (g % 5 === 0 ? u * 0.18 : u * 0.1)
-				traits += 'M' + f(c * R) + ' ' + f(sn * R) + 'L' + f(c * (R - l)) + ' ' + f(sn * (R - l))
-			}
-			const tailleExt = Math.max(10, Math.min(u * 0.3, R * 0.1))
-			const tailleInt = Math.max(9, tailleExt * 0.72)
-			const rExt = R - u * 0.26 - tailleExt * 1.1
-			const rInt = rExt - tailleExt * 1.25
-			if (rExt > u * 1.2) {
-				for (let g = 20; g <= 160; g += 10) {
-					const a = g * Math.PI / 180
-					textes.push({ x: Math.cos(a) * rExt, y: -Math.sin(a) * rExt, taille: tailleExt, texte: String(g), classe: 'geo-grad' })
-					if (rInt > r0 + tailleInt) {
-						textes.push({ x: Math.cos(a) * rInt, y: -Math.sin(a) * rInt, taille: tailleInt, texte: String(180 - g), classe: 'geo-grad-int' })
+				const l = longueurTrait(g) * 0.9
+				// feine Gradstriche vom Bogen nach außen
+				traits += 'M' + f(c * Rt) + ' ' + f(sn * Rt) + 'L' + f(c * (Rt + l)) + ' ' + f(sn * (Rt + l))
+				// Gradeinteilung auf den beiden kurzen Kanten: Striche zum Mittelpunkt hin (wie auf dem Geodreieck)
+				const tKante = h / (Math.abs(c) + Math.sin(a)) - 1
+				const lk = longueurTrait(g) * 1.15
+				if (g >= 2 && g <= 178 && Math.abs(g - 90) >= 2) {
+					fins += 'M' + f(c * tKante) + ' ' + f(sn * tKante) + 'L' + f(c * (tKante - lk)) + ' ' + f(sn * (tKante - lk))
+				}
+				if (g % 10 === 0 && g !== 90) {
+					// Hilfslinie vom Band bis zur Gradeinteilung an der Kante
+					const fin = tKante - lk
+					if (fin > Rb + u * 0.2) {
+						rayons += 'M' + f(c * Rb) + ' ' + f(sn * Rb) + 'L' + f(c * fin) + ' ' + f(sn * fin)
 					}
 				}
 			}
-			// Gestrichelte Mittelsenkrechte
-			const axe = 'M0 ' + f(-r0) + 'V' + f(-Math.min(h - u * 1.4, R + u * 0.9))
-			return { u: u, traits: traits, paralleles: paralleles, demiParalleles: demiParalleles, arcs: arcs, axe: axe, textes: textes, yAngle: -(R + (h - R) * 0.42), tailleAngle: Math.max(12, Math.min(u * 0.42, (h - R) * 0.3)) }
+			const tailleBande = Math.max(10, Math.min(lb * 0.62, u * 0.34))
+			const tailleInt = Math.max(9, tailleBande * 0.78)
+			const rBande = (Rb + Ri) / 2
+			const rInt = Ri - lb * 0.5
+			for (let g = 10; g <= 170; g += 10) {
+				if (g === 90) continue
+				const a = g * Math.PI / 180
+				// Zahlen tangential gedreht (wie auf dem Geodreieck)
+				const rot = f(90 - g)
+				textes.push({ x: Math.cos(a) * rBande, y: -Math.sin(a) * rBande, taille: tailleBande, texte: String(g), classe: 'geo-grad', rot: rot })
+				textes.push({ x: Math.cos(a) * rInt, y: -Math.sin(a) * rInt, taille: tailleInt, texte: String(180 - g), classe: 'geo-grad-int', rot: rot })
+			}
+			// Raute bei 90°
+			const dr = lb * 0.85
+			const raute = 'M0 ' + f(-rBande - dr) + 'L' + f(dr * 0.8) + ' ' + f(-rBande) + 'L0 ' + f(-rBande + dr) + 'L' + f(-dr * 0.8) + ' ' + f(-rBande) + 'Z'
+			textes.push({ x: 0, y: -rBande, taille: tailleBande * 1.05, texte: '90', classe: 'geo-grad geo-neunzig' })
+			// Parallelen im Abstand von 0,5 cm innerhalb des Gradbogens; Beschriftung 1, 2, 3 … neben der Mittellinie
+			for (let k = 1; k * u / 2 < Rt - u * 0.3; k++) {
+				const y = k * u / 2
+				const x = Math.min(Math.sqrt(Math.max(Rt * Rt - y * y, 0)) - u * 0.12, h - y - 2)
+				if (x < u * 0.3) continue
+				const ligne = 'M' + f(-x) + ' ' + f(-y) + 'H' + f(x)
+				if (k % 2 === 0) {
+					paralleles += ligne
+					for (const cote of [-1, 1]) {
+						textes.push({ x: cote * u * 0.62, y: -y, taille: Math.max(9, u * 0.2), texte: String(k / 2), classe: 'geo-par' })
+					}
+				} else {
+					demiParalleles += ligne
+				}
+			}
+			// mm-Leiter zwischen 1 und 1,5 cm links und rechts der Mittellinie
+			for (let m = 2; m * u / 10 < Rt - u * 0.6; m++) {
+				const y = m * u / 10
+				if (m % 5 === 0) continue
+				const xMax = Math.sqrt(Math.max(Rt * Rt - y * y, 0)) - u * 0.12
+				if (xMax < u * 1.5) break
+				paralleles += 'M' + f(-u * 1.5) + ' ' + f(-y) + 'H' + f(-u * 1.05) + 'M' + f(u * 1.05) + ' ' + f(-y) + 'H' + f(u * 1.5)
+			}
+			// Mittelsenkrechte
+			const axe = 'M0 ' + f(-r0) + 'V' + f(-Math.min(h - u * 1.4, Rb + u * 0.6))
+			return { u: u, traits: traits, fins: fins, paralleles: paralleles, demiParalleles: demiParalleles, arcs: arcs, rayons: rayons, bande: bande, raute: raute, axe: axe, textes: textes, yAngle: -(Rb + (h - Rb) * 0.45), tailleAngle: Math.max(12, Math.min(u * 0.42, (h - Rb) * 0.3)) }
 		}
 	},
 	methods: {
