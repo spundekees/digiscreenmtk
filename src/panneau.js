@@ -458,14 +458,16 @@ export default {
 			if (Object.keys(this.position).length > 0 && this.position.x <= (document.body.clientWidth - this.definirLargeurPanneau())) {
 				this.x = this.position.x
 			}
-			if (this.nav && this.y > document.body.clientHeight - (this.convertirRem(7.5) + this.definirHauteurPanneau())) {
-				this.y = document.body.clientHeight - (this.convertirRem(7.5) + this.definirHauteurPanneau())
-				if (Object.keys(this.position).length > 0 && this.position.y <= (document.body.clientHeight - (this.convertirRem(7.5) + this.definirHauteurPanneau()))) {
+			// Eingeklappte Panels brauchen nur die Höhe ihrer Leiste (sonst rutschen mehrere auf dieselbe Stelle)
+			const hauteurPanneau = this.statut === 'min' ? this.convertirRem(3) : this.definirHauteurPanneau()
+			if (this.nav && this.y > document.body.clientHeight - (this.convertirRem(7.5) + hauteurPanneau)) {
+				this.y = document.body.clientHeight - (this.convertirRem(7.5) + hauteurPanneau)
+				if (Object.keys(this.position).length > 0 && this.position.y <= (document.body.clientHeight - (this.convertirRem(7.5) + hauteurPanneau))) {
 					this.y = this.position.y
 				}
-			} else if (!this.nav && this.y > document.body.clientHeight - this.definirHauteurPanneau()) {
-				this.y = document.body.clientHeight - this.definirHauteurPanneau()
-				if (Object.keys(this.position).length > 0 && this.position.y <= (document.body.clientHeight - this.definirHauteurPanneau())) {
+			} else if (!this.nav && this.y > document.body.clientHeight - hauteurPanneau) {
+				this.y = document.body.clientHeight - hauteurPanneau
+				if (Object.keys(this.position).length > 0 && this.position.y <= (document.body.clientHeight - hauteurPanneau)) {
 					this.y = this.position.y
 				}
 			}
