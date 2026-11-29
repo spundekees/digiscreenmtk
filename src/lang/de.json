@@ -626,5 +626,6 @@
 	"bilderPersonen": "Bilder (optional)",
 	"bilderPersonenHinweis": "Auf den Kreis tippen, um ein Bild für die Person zu wählen. Das Bild bleibt auf diesem Gerät.",
 	"bildWaehlen": "Bild für {name} wählen",
-	"bildEntfernen": "Bild von {name} entfernen"
+	"bildEntfernen": "Bild von {name} entfernen",
+	"bilderPersonenLeer": "Trage oben Namen ein. Danach kannst du hier für jede Person ein Bild wählen."
 }

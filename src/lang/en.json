@@ -626,5 +626,6 @@
 	"bilderPersonen": "Pictures (optional)",
 	"bilderPersonenHinweis": "Tap the circle to choose a picture for the person. The picture stays on this device.",
 	"bildWaehlen": "Choose picture for {name}",
-	"bildEntfernen": "Remove picture of {name}"
+	"bildEntfernen": "Remove picture of {name}",
+	"bilderPersonenLeer": "Enter names above. Then you can choose a picture for each person here."
 }

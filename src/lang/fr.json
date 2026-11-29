@@ -626,5 +626,6 @@
 	"bilderPersonen": "Images (facultatif)",
 	"bilderPersonenHinweis": "Touchez le cercle pour choisir une image pour la personne. L'image reste sur cet appareil.",
 	"bildWaehlen": "Choisir une image pour {name}",
-	"bildEntfernen": "Supprimer l'image de {name}"
+	"bildEntfernen": "Supprimer l'image de {name}",
+	"bilderPersonenLeer": "Saisissez des noms ci-dessus. Vous pourrez ensuite choisir une image pour chaque personne ici."
 }

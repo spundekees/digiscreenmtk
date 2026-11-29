@@ -626,5 +626,6 @@
 	"bilderPersonen": "Afbeeldingen (optioneel)",
 	"bilderPersonenHinweis": "Tik op de cirkel om een afbeelding voor de persoon te kiezen. De afbeelding blijft op dit apparaat.",
 	"bildWaehlen": "Afbeelding kiezen voor {name}",
-	"bildEntfernen": "Afbeelding van {name} verwijderen"
+	"bildEntfernen": "Afbeelding van {name} verwijderen",
+	"bilderPersonenLeer": "Vul hierboven namen in. Daarna kun je hier voor elke persoon een afbeelding kiezen."
 }

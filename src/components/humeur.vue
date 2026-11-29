@@ -6,9 +6,9 @@
 				<label :for="'liste_personnes_' + id">{{ $t('listePersonnes') }}</label>
 				<span :id="'consigne_' + id" class="consigne" v-html="$t('consigneGroupe')" />
 				<textarea :id="'liste_personnes_' + id" :aria-describedby="'consigne_' + id" class="humeur" :value="texte" @input="texte = $event.target.value" :placeholder="$t('exempleGroupe')"></textarea>
+				<label :id="'groupe_bilder_' + id" class="libelle-option">{{ $t('bilderPersonen') }}</label>
+				<span class="consigne">{{ personnes.length > 0 ? $t('bilderPersonenHinweis') : $t('bilderPersonenLeer') }}</span>
 				<template v-if="personnes.length > 0">
-					<label :id="'groupe_bilder_' + id" class="libelle-option">{{ $t('bilderPersonen') }}</label>
-					<span class="consigne">{{ $t('bilderPersonenHinweis') }}</span>
 					<ul class="bilder-personen" :aria-labelledby="'groupe_bilder_' + id">
 						<li v-for="personne in personnes" :key="'bild_' + personne">
 							<button type="button" class="bild-personne" :title="$t('bildWaehlen', { name: personne })" :aria-label="$t('bildWaehlen', { name: personne })" @click="bildWaehlen(personne)">
@@ -577,6 +577,11 @@ export default {
 
 .panneau .panneau-humeur ul.etiquettes li .deplacer i {
 	font-size: 1.8rem;
+}
+
+.panneau .panneau-humeur .consigne + .libelle-option,
+.panneau .panneau-humeur .consigne + label[id^='groupe_colonnes'] {
+	margin-top: 1.5rem;
 }
 
 .panneau .panneau-humeur ul.bilder-personen {

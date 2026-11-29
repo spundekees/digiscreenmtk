@@ -626,5 +626,6 @@
 	"bilderPersonen": "Slike (neobavezno)",
 	"bilderPersonenHinweis": "Dodirni krug za odabir slike za osobu. Slika ostaje na ovom uređaju.",
 	"bildWaehlen": "Odaberi sliku za {name}",
-	"bildEntfernen": "Ukloni sliku za {name}"
+	"bildEntfernen": "Ukloni sliku za {name}",
+	"bilderPersonenLeer": "Gore upiši imena. Zatim ovdje možeš odabrati sliku za svaku osobu."
 }
