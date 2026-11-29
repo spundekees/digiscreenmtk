@@ -622,5 +622,9 @@
 	"rechercherModule": "Modul suchen",
 	"masquerModulesActives": "Aktivierte Module ausblenden",
 	"tousModulesActives": "Alle Module sind aktiviert",
-	"aucunModuleTrouve": "Kein Modul gefunden"
+	"aucunModuleTrouve": "Kein Modul gefunden",
+	"bilderPersonen": "Bilder (optional)",
+	"bilderPersonenHinweis": "Auf den Kreis tippen, um ein Bild für die Person zu wählen. Das Bild bleibt auf diesem Gerät.",
+	"bildWaehlen": "Bild für {name} wählen",
+	"bildEntfernen": "Bild von {name} entfernen"
 }

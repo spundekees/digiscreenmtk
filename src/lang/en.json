@@ -622,5 +622,9 @@
 	"rechercherModule": "Search for a module",
 	"masquerModulesActives": "Hide enabled modules",
 	"tousModulesActives": "All modules are enabled",
-	"aucunModuleTrouve": "No module found"
+	"aucunModuleTrouve": "No module found",
+	"bilderPersonen": "Pictures (optional)",
+	"bilderPersonenHinweis": "Tap the circle to choose a picture for the person. The picture stays on this device.",
+	"bildWaehlen": "Choose picture for {name}",
+	"bildEntfernen": "Remove picture of {name}"
 }

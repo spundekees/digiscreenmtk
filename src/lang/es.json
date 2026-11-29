@@ -622,5 +622,9 @@
 	"rechercherModule": "Buscar un módulo",
 	"masquerModulesActives": "Ocultar los módulos activados",
 	"tousModulesActives": "Todos los módulos están activados",
-	"aucunModuleTrouve": "No se ha encontrado ningún módulo"
+	"aucunModuleTrouve": "No se ha encontrado ningún módulo",
+	"bilderPersonen": "Imágenes (opcional)",
+	"bilderPersonenHinweis": "Toca el círculo para elegir una imagen para la persona. La imagen se queda en este dispositivo.",
+	"bildWaehlen": "Elegir imagen para {name}",
+	"bildEntfernen": "Quitar la imagen de {name}"
 }

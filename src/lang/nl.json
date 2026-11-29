@@ -622,5 +622,9 @@
 	"rechercherModule": "Zoek een module",
 	"masquerModulesActives": "Geactiveerde modules verbergen",
 	"tousModulesActives": "Alle modules zijn geactiveerd",
-	"aucunModuleTrouve": "Geen module gevonden"
+	"aucunModuleTrouve": "Geen module gevonden",
+	"bilderPersonen": "Afbeeldingen (optioneel)",
+	"bilderPersonenHinweis": "Tik op de cirkel om een afbeelding voor de persoon te kiezen. De afbeelding blijft op dit apparaat.",
+	"bildWaehlen": "Afbeelding kiezen voor {name}",
+	"bildEntfernen": "Afbeelding van {name} verwijderen"
 }

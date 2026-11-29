@@ -622,5 +622,9 @@
 	"geoEinrastenAn": "Geo-hirukia atxikita – klik egin libreki mugitzeko",
 	"geoEinrastenAus": "Geo-hirukia libre – klik egin atxikitzeko",
 	"remplir": "Eremua bete",
-	"remplirZoneOuverte": "Eremu hau ez dago itxita. Egin klik alde guztietatik mugatutako eremu baten barruan."
+	"remplirZoneOuverte": "Eremu hau ez dago itxita. Egin klik alde guztietatik mugatutako eremu baten barruan.",
+	"bilderPersonen": "Irudiak (aukerakoa)",
+	"bilderPersonenHinweis": "Ukitu zirkulua pertsonarentzako irudi bat aukeratzeko. Irudia gailu honetan geratzen da.",
+	"bildWaehlen": "Aukeratu irudia: {name}",
+	"bildEntfernen": "Kendu irudia: {name}"
 }

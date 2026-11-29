@@ -622,5 +622,9 @@
 	"rechercherModule": "Pretraži module",
 	"masquerModulesActives": "Sakrij uključene module",
 	"tousModulesActives": "Svi moduli su uključeni",
-	"aucunModuleTrouve": "Nije pronađen nijedan modul"
+	"aucunModuleTrouve": "Nije pronađen nijedan modul",
+	"bilderPersonen": "Slike (neobavezno)",
+	"bilderPersonenHinweis": "Dodirni krug za odabir slike za osobu. Slika ostaje na ovom uređaju.",
+	"bildWaehlen": "Odaberi sliku za {name}",
+	"bildEntfernen": "Ukloni sliku za {name}"
 }

@@ -6,6 +6,21 @@
 				<label :for="'liste_personnes_' + id">{{ $t('listePersonnes') }}</label>
 				<span :id="'consigne_' + id" class="consigne" v-html="$t('consigneGroupe')" />
 				<textarea :id="'liste_personnes_' + id" :aria-describedby="'consigne_' + id" class="humeur" :value="texte" @input="texte = $event.target.value" :placeholder="$t('exempleGroupe')"></textarea>
+				<template v-if="personnes.length > 0">
+					<label :id="'groupe_bilder_' + id" class="libelle-option">{{ $t('bilderPersonen') }}</label>
+					<span class="consigne">{{ $t('bilderPersonenHinweis') }}</span>
+					<ul class="bilder-personen" :aria-labelledby="'groupe_bilder_' + id">
+						<li v-for="personne in personnes" :key="'bild_' + personne">
+							<button type="button" class="bild-personne" :title="$t('bildWaehlen', { name: personne })" :aria-label="$t('bildWaehlen', { name: personne })" @click="bildWaehlen(personne)">
+								<img :src="bilder[personne]" alt="" v-if="bilder[personne]">
+								<i class="material-icons" aria-hidden="true" v-else>add_a_photo</i>
+							</button>
+							<span class="nom">{{ personne }}</span>
+							<button type="button" class="bild-entfernen" :title="$t('bildEntfernen', { name: personne })" :aria-label="$t('bildEntfernen', { name: personne })" @click="bildEntfernen(personne)" v-if="bilder[personne]"><i class="material-icons" aria-hidden="true">close</i></button>
+						</li>
+					</ul>
+					<input :id="'bild_personne_' + id" type="file" accept="image/jpeg,image/png,image/gif,image/webp" style="display: none" @change="bildGewaehlt">
+				</template>
 				<label :id="'groupe_colonnes_' + id" class="libelle-option">{{ $t('nombreColonnes') }}</label>
 				<div class="choix" role="radiogroup" :aria-labelledby="'groupe_colonnes_' + id">
 					<span class="oui" v-for="nombre in [3, 4, 5]" :key="'nombre_' + nombre">
@@ -53,7 +68,8 @@
 			<div class="contenu lecture" :class="{'plein-ecran': statut === 'max', 'etiquettes-bas': etiquettesBas === 'oui'}" v-else>
 				<div class="reserve" role="group" :aria-label="$t('aPlacer')">
 					<draggable v-model="zones[0]" :group="'humeur_' + id" tag="ul" class="etiquettes" filter=".deplacer" :prevent-on-filter="false" @change="modifierZone">
-						<li v-for="(personne, index) in zones[0]" :key="'reserve_' + personne + '_' + index">
+						<li v-for="(personne, index) in zones[0]" :key="'reserve_' + personne + '_' + index" :class="{'avec-bild': bilder[personne]}">
+							<img class="avatar" :src="bilder[personne]" alt="" v-if="bilder[personne]">
 							<span>{{ personne }}</span>
 							<span class="deplacements" v-if="fleches === 'oui'">
 								<button type="button" class="deplacer apres" :title="$t('colonneSuivante')" :aria-label="$t('libelleCible', { action: $t('colonneSuivante'), cible: personne })" @click="deplacerEtiquette(0, index, 1)"><i class="material-icons" aria-hidden="true">{{ etiquettesBas === 'oui' ? 'arrow_upward' : 'arrow_downward' }}</i></button>
@@ -68,7 +84,8 @@
 							<span>{{ nomsZones[index + 1] }}</span>
 						</div>
 						<draggable v-model="zones[index + 1]" :group="'humeur_' + id" tag="ul" class="etiquettes" filter=".deplacer" :prevent-on-filter="false" @change="modifierZone">
-							<li v-for="(personne, indexPersonne) in zones[index + 1]" :key="'colonne_' + index + '_' + personne + '_' + indexPersonne">
+							<li v-for="(personne, indexPersonne) in zones[index + 1]" :key="'colonne_' + index + '_' + personne + '_' + indexPersonne" :class="{'avec-bild': bilder[personne]}">
+								<img class="avatar" :src="bilder[personne]" alt="" v-if="bilder[personne]">
 								<span>{{ personne }}</span>
 								<span class="deplacements" v-if="fleches === 'oui'">
 									<button type="button" class="deplacer avant" :title="index === 0 ? $t('aPlacer') : $t('colonnePrecedente')" :aria-label="$t('libelleCible', { action: index === 0 ? $t('aPlacer') : $t('colonnePrecedente'), cible: personne })" @click="deplacerEtiquette(index + 1, indexPersonne, -1)"><i class="material-icons" aria-hidden="true">{{ index === 0 ? (etiquettesBas === 'oui' ? 'arrow_downward' : 'arrow_upward') : 'arrow_back' }}</i></button>
@@ -145,10 +162,15 @@ export default {
 			colonnes: [{ humeur: 'soleil', libelle: '' }, { humeur: 'soleil-nuage', libelle: '' }, { humeur: 'pluie', libelle: '' }, { humeur: 'orage', libelle: '' }, { humeur: 'nuage', libelle: '' }],
 			fleches: 'non',
 			etiquettesBas: 'non',
-			zones: [[]]
+			zones: [[]],
+			bilder: {},
+			bildFuer: ''
 		}
 	},
 	computed: {
+		personnes () {
+			return [...new Set(this.texte.split(',').map(item => item.trim()).filter(item => item !== ''))]
+		},
 		colonnesAffichees () {
 			return this.colonnes.slice(0, this.nombreColonnes)
 		},
@@ -160,7 +182,7 @@ export default {
 		export (valeur) {
 			if (valeur === true) {
 				this.position = { x: this.x, y: this.y }
-				this.$emit('export', { id: this.id, titre: this.titre, mode: this.mode, statut: this.statut, dimensions: this.dimensions, position: this.position, contenu: { texte: this.texte, nombreColonnes: this.nombreColonnes, colonnes: this.colonnes, fleches: this.fleches, etiquettesBas: this.etiquettesBas, zones: this.zones }, w: this.w, h: this.h, x: this.x, y: this.y })
+				this.$emit('export', { id: this.id, titre: this.titre, mode: this.mode, statut: this.statut, dimensions: this.dimensions, position: this.position, contenu: { texte: this.texte, nombreColonnes: this.nombreColonnes, colonnes: this.colonnes, fleches: this.fleches, etiquettesBas: this.etiquettesBas, zones: this.zones, bilder: this.bilderAktuell() }, w: this.w, h: this.h, x: this.x, y: this.y })
 			}
 		}
 	},
@@ -176,6 +198,7 @@ export default {
 			this.fleches = this.panneau.contenu.fleches || 'non'
 			this.etiquettesBas = this.panneau.contenu.etiquettesBas || 'non'
 			this.zones = this.panneau.contenu.zones
+			this.bilder = this.panneau.contenu.bilder || {}
 		}
 		if (this.mode === 'lecture') {
 			this.redimensionnement = true
@@ -212,6 +235,7 @@ export default {
 			}
 			zones[0] = restantes
 			this.zones = zones
+			this.bilder = this.bilderAktuell()
 			this.mode = 'lecture'
 			this.redimensionnement = true
 			if (this.donnees.w > 0 && this.donnees.h > 0) {
@@ -275,6 +299,56 @@ export default {
 		},
 		reinitialiser () {
 			this.zones = [this.texte.split(',').map(item => item.trim()).filter(item => item !== '')].concat(Array.from({ length: this.nombreColonnes }, () => []))
+		},
+		bilderAktuell () {
+			// Nur Bilder von Personen behalten, die noch in der Liste stehen
+			const bilder = {}
+			this.personnes.forEach((personne) => {
+				if (this.bilder[personne]) {
+					bilder[personne] = this.bilder[personne]
+				}
+			})
+			return bilder
+		},
+		bildWaehlen (personne) {
+			this.bildFuer = personne
+			const input = document.querySelector('#bild_personne_' + this.id)
+			if (input) {
+				input.value = ''
+				input.click()
+			}
+		},
+		bildEntfernen (personne) {
+			const bilder = { ...this.bilder }
+			delete bilder[personne]
+			this.bilder = bilder
+		},
+		bildGewaehlt (event) {
+			const fichier = event.target.files[0]
+			const personne = this.bildFuer
+			if (!fichier || !personne || !fichier.type.startsWith('image/')) {
+				return
+			}
+			const url = URL.createObjectURL(fichier)
+			const image = new Image()
+			image.onload = () => {
+				// Quadratischer Ausschnitt aus der Mitte, klein gerechnet (spart Platz in der Tafeldatei)
+				const seite = Math.min(image.naturalWidth, image.naturalHeight)
+				const groesse = Math.min(192, seite)
+				const canvas = document.createElement('canvas')
+				canvas.width = groesse
+				canvas.height = groesse
+				const ctx = canvas.getContext('2d')
+				ctx.fillStyle = '#fff'
+				ctx.fillRect(0, 0, groesse, groesse)
+				ctx.drawImage(image, (image.naturalWidth - seite) / 2, (image.naturalHeight - seite) / 2, seite, seite, 0, 0, groesse, groesse)
+				URL.revokeObjectURL(url)
+				this.bilder = { ...this.bilder, [personne]: canvas.toDataURL('image/jpeg', 0.85) }
+			}
+			image.onerror = () => {
+				URL.revokeObjectURL(url)
+			}
+			image.src = url
 		},
 		televerserTxt (event) {
 			const fichier = event.target.files[0]
@@ -503,6 +577,98 @@ export default {
 
 .panneau .panneau-humeur ul.etiquettes li .deplacer i {
 	font-size: 1.8rem;
+}
+
+.panneau .panneau-humeur ul.bilder-personen {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.2rem;
+	margin: 0.5rem 0 2rem;
+	padding: 0;
+	list-style: none;
+}
+
+.panneau .panneau-humeur ul.bilder-personen li {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	width: 7rem;
+}
+
+.panneau .panneau-humeur .bild-personne {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 5.6rem;
+	height: 5.6rem;
+	padding: 0;
+	overflow: hidden;
+	color: #00a5a8;
+	background: #f2fbfb;
+	border: 2px dashed #00ced1;
+	border-radius: 50%;
+	cursor: pointer;
+}
+
+.panneau .panneau-humeur .bild-personne img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.panneau .panneau-humeur .bild-personne:has(img) {
+	border-style: solid;
+}
+
+.panneau .panneau-humeur ul.bilder-personen .nom {
+	max-width: 100%;
+	margin-top: 0.4rem;
+	overflow: hidden;
+	font-size: 1.3rem;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.panneau .panneau-humeur .bild-entfernen {
+	position: absolute;
+	top: -0.4rem;
+	right: 0.2rem;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 2.2rem;
+	height: 2.2rem;
+	padding: 0;
+	color: #001d1d;
+	background: #fff;
+	border: 1px solid #ddd;
+	border-radius: 50%;
+	cursor: pointer;
+}
+
+.panneau .panneau-humeur .bild-entfernen i {
+	font-size: 1.5rem;
+}
+
+.panneau .panneau-humeur ul.etiquettes li.avec-bild {
+	padding-left: 0.3rem;
+}
+
+.panneau .panneau-humeur ul.etiquettes li img.avatar {
+	flex: none;
+	width: 3.6rem;
+	height: 3.6rem;
+	margin-right: 0.8rem;
+	object-fit: cover;
+	border: 2px solid #fff;
+	border-radius: 50%;
+	pointer-events: none;
+}
+
+.panneau .panneau-humeur .contenu.lecture.plein-ecran ul.etiquettes li img.avatar {
+	width: 4.8rem;
+	height: 4.8rem;
 }
 
 .panneau .panneau-humeur .contenu.lecture > .bouton {
