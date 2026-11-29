@@ -50,7 +50,7 @@ export default {
 		geoDessin () {
 			// Gestaltung nach dem Vorbild eines klassischen Geodreiecks (Medienzentrum MTK):
 			// cm/mm-Skala auf der langen Kante, Gradeinteilung auf den kurzen Kanten, gelbes Winkelband mit Gradzahlen 10–170 außen und gegenläufig innen,
-			// Raute bei 90°, feine Gradstriche, Hilfslinien zu den Kanten, Parallelen im Abstand von 0,5 cm.
+			// feine Gradstriche, Hilfslinien zu den Kanten, Parallelen im Abstand von 0,5 cm.
 			const u = this.zirkelPxParCm
 			const h = this.geoL / 2
 			const f = (v) => Math.round(v * 100) / 100
@@ -84,27 +84,30 @@ export default {
 				const p1 = [Math.cos(a1) * rr, -Math.sin(a1) * rr]
 				return [p0, p1]
 			}
-			// Band von 3° bis 177° als gefüllte Fläche
-			const a0 = 3 * Math.PI / 180
-			const a1 = 177 * Math.PI / 180
+			// Band als gefüllte Fläche von 7° bis 173°: die cm-Skala unten bleibt frei
+			const a0 = 7 * Math.PI / 180
+			const a1 = Math.PI - a0
 			const [o0, o1] = bogen(Rb, a0, a1)
 			const [i1, i0] = bogen(Ri, a1, a0)
 			const bande = 'M' + f(o0[0]) + ' ' + f(o0[1]) + 'A' + f(Rb) + ' ' + f(Rb) + ' 0 0 0 ' + f(o1[0]) + ' ' + f(o1[1]) +
 				'L' + f(i1[0]) + ' ' + f(i1[1]) + 'A' + f(Ri) + ' ' + f(Ri) + ' 0 0 1 ' + f(i0[0]) + ' ' + f(i0[1]) + 'Z'
 			// Bogen für die Gradstriche und kleiner Mittelkreis
-			const ein = 2.5
-			const demiCercle = (rr) => {
+			const demiCercle = (rr, ein) => {
 				const x = Math.sqrt(Math.max(rr * rr - ein * ein, 0))
 				return 'M' + f(x) + ' ' + f(-ein) + 'A' + f(rr) + ' ' + f(rr) + ' 0 0 0 ' + f(-x) + ' ' + f(-ein)
 			}
-			arcs += demiCercle(Rt) + demiCercle(r0)
+			// Innere Gradeinteilung von 7° bis 173° (die cm-Skala unten bleibt frei)
+			const einBogen = Rt * Math.sin(7 * Math.PI / 180)
+			arcs += demiCercle(Rt, einBogen) + demiCercle(r0, 2.5)
 			for (let g = 1; g <= 179; g++) {
 				const a = g * Math.PI / 180
 				const c = Math.cos(a)
 				const sn = -Math.sin(a)
 				const l = longueurTrait(g) * 0.9
-				// feine Gradstriche vom Bogen nach außen
-				traits += 'M' + f(c * Rt) + ' ' + f(sn * Rt) + 'L' + f(c * (Rt + l)) + ' ' + f(sn * (Rt + l))
+				// feine Gradstriche vom Bogen nach außen (nicht in die cm-Skala hinein)
+				if (g >= 7 && g <= 173) {
+					traits += 'M' + f(c * Rt) + ' ' + f(sn * Rt) + 'L' + f(c * (Rt + l)) + ' ' + f(sn * (Rt + l))
+				}
 				// Gradeinteilung auf den beiden kurzen Kanten: Striche zum Mittelpunkt hin (wie auf dem Geodreieck)
 				const tKante = h / (Math.abs(c) + Math.sin(a)) - 1
 				const lk = longueurTrait(g) * 1.15
@@ -119,22 +122,17 @@ export default {
 					}
 				}
 			}
-			const tailleBande = Math.max(10, Math.min(lb * 0.62, u * 0.34))
+			const tailleBande = Math.max(10, Math.min(lb * 0.56, u * 0.3))
 			const tailleInt = Math.max(9, tailleBande * 0.78)
 			const rBande = (Rb + Ri) / 2
 			const rInt = Ri - lb * 0.5
 			for (let g = 10; g <= 170; g += 10) {
-				if (g === 90) continue
 				const a = g * Math.PI / 180
 				// Zahlen tangential gedreht (wie auf dem Geodreieck)
 				const rot = f(90 - g)
 				textes.push({ x: Math.cos(a) * rBande, y: -Math.sin(a) * rBande, taille: tailleBande, texte: String(g), classe: 'geo-grad', rot: rot })
 				textes.push({ x: Math.cos(a) * rInt, y: -Math.sin(a) * rInt, taille: tailleInt, texte: String(180 - g), classe: 'geo-grad-int', rot: rot })
 			}
-			// Raute bei 90°
-			const dr = lb * 0.85
-			const raute = 'M0 ' + f(-rBande - dr) + 'L' + f(dr * 0.8) + ' ' + f(-rBande) + 'L0 ' + f(-rBande + dr) + 'L' + f(-dr * 0.8) + ' ' + f(-rBande) + 'Z'
-			textes.push({ x: 0, y: -rBande, taille: tailleBande * 1.05, texte: '90', classe: 'geo-grad geo-neunzig' })
 			// Parallelen im Abstand von 0,5 cm innerhalb des Gradbogens; Beschriftung 1, 2, 3 … neben der Mittellinie
 			for (let k = 1; k * u / 2 < Rt - u * 0.3; k++) {
 				const y = k * u / 2
@@ -160,7 +158,7 @@ export default {
 			}
 			// Mittelsenkrechte
 			const axe = 'M0 ' + f(-r0) + 'V' + f(-Math.min(h - u * 1.4, Rb + u * 0.6))
-			return { u: u, traits: traits, fins: fins, paralleles: paralleles, demiParalleles: demiParalleles, arcs: arcs, rayons: rayons, bande: bande, raute: raute, axe: axe, textes: textes, yAngle: -(Rb + (h - Rb) * 0.45), tailleAngle: Math.max(12, Math.min(u * 0.42, (h - Rb) * 0.3)) }
+			return { u: u, traits: traits, fins: fins, paralleles: paralleles, demiParalleles: demiParalleles, arcs: arcs, rayons: rayons, bande: bande, axe: axe, textes: textes, yAngle: -(Rb + (h - Rb) * 0.45), tailleAngle: Math.max(12, Math.min(u * 0.42, (h - Rb) * 0.3)) }
 		}
 	},
 	methods: {

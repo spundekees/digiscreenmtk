@@ -40,7 +40,6 @@
 					<path :d="geoDessin.axe" class="geo-axe" />
 					<path :d="geoDessin.rayons" class="geo-rayons" />
 					<path :d="geoDessin.bande" class="geo-bande" />
-					<path :d="geoDessin.raute" class="geo-bande geo-raute" />
 					<path :d="geoDessin.arcs" class="geo-arc" />
 					<path :d="geoDessin.traits" class="geo-traits" />
 					<path :d="geoDessin.fins" class="geo-traits" />
