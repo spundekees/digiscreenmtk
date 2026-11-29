@@ -21,6 +21,19 @@
 					</ul>
 					<BildAuswahl :name="bildFuer" @fertig="bildFertig" @abbrechen="bildAuswahlSchliessen" v-if="bildFuer !== ''" />
 				</template>
+				<template v-if="Object.keys(bilder).length > 0">
+					<label :id="'groupe_namen_' + id" class="libelle-option">{{ $t('namenAnzeigen') }}</label>
+					<div class="choix" role="radiogroup" :aria-labelledby="'groupe_namen_' + id">
+						<span class="oui">
+							<input :id="'namen_oui_' + id" type="radio" :name="'namen_' + id" value="oui" :checked="namenAnzeigen === 'oui'" @change="namenAnzeigen = $event.target.value">
+							<label :for="'namen_oui_' + id">{{ $t('oui') }}</label>
+						</span>
+						<span class="non">
+							<input :id="'namen_non_' + id" type="radio" :name="'namen_' + id" value="non" :checked="namenAnzeigen === 'non'" @change="namenAnzeigen = $event.target.value">
+							<label :for="'namen_non_' + id">{{ $t('namenNurBilder') }}</label>
+						</span>
+					</div>
+				</template>
 				<label :id="'groupe_colonnes_' + id" class="libelle-option">{{ $t('nombreColonnes') }}</label>
 				<div class="choix" role="radiogroup" :aria-labelledby="'groupe_colonnes_' + id">
 					<span class="oui" v-for="nombre in [3, 4, 5]" :key="'nombre_' + nombre">
@@ -68,9 +81,9 @@
 			<div class="contenu lecture" :class="{'plein-ecran': statut === 'max', 'etiquettes-bas': etiquettesBas === 'oui'}" v-else>
 				<div class="reserve" role="group" :aria-label="$t('aPlacer')">
 					<draggable v-model="zones[0]" :group="'humeur_' + id" tag="ul" class="etiquettes" filter=".deplacer" :prevent-on-filter="false" @change="modifierZone">
-						<li v-for="(personne, index) in zones[0]" :key="'reserve_' + personne + '_' + index" :class="{'avec-bild': bilder[personne]}">
+						<li v-for="(personne, index) in zones[0]" :key="'reserve_' + personne + '_' + index" :class="{'avec-bild': bilder[personne], 'nur-bild': nurBild(personne)}" :title="nurBild(personne) ? personne : null">
 							<img class="avatar" :src="bilder[personne]" alt="" v-if="bilder[personne]">
-							<span>{{ personne }}</span>
+							<span :class="{'lecteur-ecran': nurBild(personne)}">{{ personne }}</span>
 							<span class="deplacements" v-if="fleches === 'oui'">
 								<button type="button" class="deplacer apres" :title="$t('colonneSuivante')" :aria-label="$t('libelleCible', { action: $t('colonneSuivante'), cible: personne })" @click="deplacerEtiquette(0, index, 1)"><i class="material-icons" aria-hidden="true">{{ etiquettesBas === 'oui' ? 'arrow_upward' : 'arrow_downward' }}</i></button>
 							</span>
@@ -84,9 +97,9 @@
 							<span>{{ nomsZones[index + 1] }}</span>
 						</div>
 						<draggable v-model="zones[index + 1]" :group="'humeur_' + id" tag="ul" class="etiquettes" filter=".deplacer" :prevent-on-filter="false" @change="modifierZone">
-							<li v-for="(personne, indexPersonne) in zones[index + 1]" :key="'colonne_' + index + '_' + personne + '_' + indexPersonne" :class="{'avec-bild': bilder[personne]}">
+							<li v-for="(personne, indexPersonne) in zones[index + 1]" :key="'colonne_' + index + '_' + personne + '_' + indexPersonne" :class="{'avec-bild': bilder[personne], 'nur-bild': nurBild(personne)}" :title="nurBild(personne) ? personne : null">
 								<img class="avatar" :src="bilder[personne]" alt="" v-if="bilder[personne]">
-								<span>{{ personne }}</span>
+								<span :class="{'lecteur-ecran': nurBild(personne)}">{{ personne }}</span>
 								<span class="deplacements" v-if="fleches === 'oui'">
 									<button type="button" class="deplacer avant" :title="index === 0 ? $t('aPlacer') : $t('colonnePrecedente')" :aria-label="$t('libelleCible', { action: index === 0 ? $t('aPlacer') : $t('colonnePrecedente'), cible: personne })" @click="deplacerEtiquette(index + 1, indexPersonne, -1)"><i class="material-icons" aria-hidden="true">{{ index === 0 ? (etiquettesBas === 'oui' ? 'arrow_downward' : 'arrow_upward') : 'arrow_back' }}</i></button>
 									<button type="button" class="deplacer apres" :disabled="index === colonnesAffichees.length - 1" :title="$t('colonneSuivante')" :aria-label="$t('libelleCible', { action: $t('colonneSuivante'), cible: personne })" @click="deplacerEtiquette(index + 1, indexPersonne, 1)"><i class="material-icons" aria-hidden="true">arrow_forward</i></button>
@@ -166,7 +179,8 @@ export default {
 			etiquettesBas: 'non',
 			zones: [[]],
 			bilder: {},
-			bildFuer: ''
+			bildFuer: '',
+			namenAnzeigen: 'oui'
 		}
 	},
 	computed: {
@@ -184,7 +198,7 @@ export default {
 		export (valeur) {
 			if (valeur === true) {
 				this.position = { x: this.x, y: this.y }
-				this.$emit('export', { id: this.id, titre: this.titre, mode: this.mode, statut: this.statut, dimensions: this.dimensions, position: this.position, contenu: { texte: this.texte, nombreColonnes: this.nombreColonnes, colonnes: this.colonnes, fleches: this.fleches, etiquettesBas: this.etiquettesBas, zones: this.zones, bilder: this.bilderAktuell() }, w: this.w, h: this.h, x: this.x, y: this.y })
+				this.$emit('export', { id: this.id, titre: this.titre, mode: this.mode, statut: this.statut, dimensions: this.dimensions, position: this.position, contenu: { texte: this.texte, nombreColonnes: this.nombreColonnes, colonnes: this.colonnes, fleches: this.fleches, etiquettesBas: this.etiquettesBas, zones: this.zones, bilder: this.bilderAktuell(), namenAnzeigen: this.namenAnzeigen }, w: this.w, h: this.h, x: this.x, y: this.y })
 			}
 		}
 	},
@@ -201,6 +215,7 @@ export default {
 			this.etiquettesBas = this.panneau.contenu.etiquettesBas || 'non'
 			this.zones = this.panneau.contenu.zones
 			this.bilder = this.panneau.contenu.bilder || {}
+			this.namenAnzeigen = this.panneau.contenu.namenAnzeigen || 'oui'
 		}
 		if (this.mode === 'lecture') {
 			this.redimensionnement = true
@@ -301,6 +316,10 @@ export default {
 		},
 		reinitialiser () {
 			this.zones = [this.texte.split(',').map(item => item.trim()).filter(item => item !== '')].concat(Array.from({ length: this.nombreColonnes }, () => []))
+		},
+		nurBild (personne) {
+			// Ohne Bild bleibt der Name immer sichtbar
+			return this.namenAnzeigen === 'non' && !!this.bilder[personne]
 		},
 		bilderAktuell () {
 			// Nur Bilder von Personen behalten, die noch in der Liste stehen
@@ -648,6 +667,26 @@ export default {
 	border: 2px solid #fff;
 	border-radius: 50%;
 	pointer-events: none;
+}
+
+.panneau .panneau-humeur ul.etiquettes li.nur-bild {
+	padding: 0.3rem;
+	border-radius: 5rem;
+}
+
+.panneau .panneau-humeur ul.etiquettes li.nur-bild img.avatar {
+	width: 6.4rem;
+	height: 6.4rem;
+	margin-right: 0;
+}
+
+.panneau .panneau-humeur .contenu.lecture.plein-ecran ul.etiquettes li.nur-bild img.avatar {
+	width: 8.4rem;
+	height: 8.4rem;
+}
+
+.panneau .panneau-humeur ul.etiquettes li.nur-bild .deplacements {
+	margin-right: 0.4rem;
 }
 
 .panneau .panneau-humeur .contenu.lecture.plein-ecran ul.etiquettes li img.avatar {

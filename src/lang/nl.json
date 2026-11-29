@@ -637,5 +637,7 @@
 	"uebernehmen": "Overnemen",
 	"ausloesen": "Afdrukken",
 	"kameraWechseln": "Camera wisselen",
-	"kameraNichtVerfuegbar": "Camera niet beschikbaar. Sta toegang toe in de browser."
+	"kameraNichtVerfuegbar": "Camera niet beschikbaar. Sta toegang toe in de browser.",
+	"namenAnzeigen": "Namen tonen",
+	"namenNurBilder": "Nee, alleen afbeeldingen"
 }

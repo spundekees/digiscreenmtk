@@ -637,5 +637,7 @@
 	"uebernehmen": "Übernehmen",
 	"ausloesen": "Auslösen",
 	"kameraWechseln": "Kamera wechseln",
-	"kameraNichtVerfuegbar": "Kamera nicht verfügbar. Bitte den Zugriff im Browser erlauben."
+	"kameraNichtVerfuegbar": "Kamera nicht verfügbar. Bitte den Zugriff im Browser erlauben.",
+	"namenAnzeigen": "Namen anzeigen",
+	"namenNurBilder": "Nein, nur Bilder"
 }

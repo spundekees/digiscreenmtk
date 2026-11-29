@@ -637,5 +637,7 @@
 	"uebernehmen": "Primijeni",
 	"ausloesen": "Okini",
 	"kameraWechseln": "Promijeni kameru",
-	"kameraNichtVerfuegbar": "Kamera nije dostupna. Dopusti pristup u pregledniku."
+	"kameraNichtVerfuegbar": "Kamera nije dostupna. Dopusti pristup u pregledniku.",
+	"namenAnzeigen": "Prikaži imena",
+	"namenNurBilder": "Ne, samo slike"
 }

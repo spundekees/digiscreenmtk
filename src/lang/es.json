@@ -637,5 +637,7 @@
 	"uebernehmen": "Aplicar",
 	"ausloesen": "Disparar",
 	"kameraWechseln": "Cambiar cámara",
-	"kameraNichtVerfuegbar": "Cámara no disponible. Permite el acceso en el navegador."
+	"kameraNichtVerfuegbar": "Cámara no disponible. Permite el acceso en el navegador.",
+	"namenAnzeigen": "Mostrar nombres",
+	"namenNurBilder": "No, solo imágenes"
 }

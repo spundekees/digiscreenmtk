@@ -637,5 +637,7 @@
 	"uebernehmen": "Applica",
 	"ausloesen": "Scatta",
 	"kameraWechseln": "Cambia fotocamera",
-	"kameraNichtVerfuegbar": "Fotocamera non disponibile. Consenti l'accesso nel browser."
+	"kameraNichtVerfuegbar": "Fotocamera non disponibile. Consenti l'accesso nel browser.",
+	"namenAnzeigen": "Mostra i nomi",
+	"namenNurBilder": "No, solo immagini"
 }

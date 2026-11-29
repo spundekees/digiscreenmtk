@@ -637,5 +637,7 @@
 	"uebernehmen": "Appliquer",
 	"ausloesen": "Déclencher",
 	"kameraWechseln": "Changer de caméra",
-	"kameraNichtVerfuegbar": "Caméra non disponible. Veuillez autoriser l'accès dans le navigateur."
+	"kameraNichtVerfuegbar": "Caméra non disponible. Veuillez autoriser l'accès dans le navigateur.",
+	"namenAnzeigen": "Afficher les noms",
+	"namenNurBilder": "Non, seulement les images"
 }

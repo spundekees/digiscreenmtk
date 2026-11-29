@@ -637,5 +637,7 @@
 	"uebernehmen": "Apply",
 	"ausloesen": "Take picture",
 	"kameraWechseln": "Switch camera",
-	"kameraNichtVerfuegbar": "Camera not available. Please allow access in the browser."
+	"kameraNichtVerfuegbar": "Camera not available. Please allow access in the browser.",
+	"namenAnzeigen": "Show names",
+	"namenNurBilder": "No, pictures only"
 }

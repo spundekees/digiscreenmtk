@@ -637,5 +637,7 @@
 	"uebernehmen": "Aplikatu",
 	"ausloesen": "Atera",
 	"kameraWechseln": "Aldatu kamera",
-	"kameraNichtVerfuegbar": "Kamera ez dago erabilgarri. Baimendu sarbidea nabigatzailean."
+	"kameraNichtVerfuegbar": "Kamera ez dago erabilgarri. Baimendu sarbidea nabigatzailean.",
+	"namenAnzeigen": "Erakutsi izenak",
+	"namenNurBilder": "Ez, irudiak bakarrik"
 }
