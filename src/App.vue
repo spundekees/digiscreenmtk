@@ -33,10 +33,28 @@
 
 		<Chargement :chargementPage="chargementPage" v-if="chargementPage" />
 
-		<div id="pages" v-if="pages.length > 1" :data-html2canvas-ignore="true">
+		<div id="pages" v-if="!alerte && (pages.length > 1 || !lectureSeule)" :data-html2canvas-ignore="true">
 			<div>
-				<button type="button" :disabled="disabled" :title="$t('page') + ' ' + index" :aria-label="$t('page') + ' ' + index" :aria-current="page === index ? 'page' : null" :class="{'selectionne': page === index}" @click="afficherPage(index)" v-for="index in pages.length" :key="'page_' + index" ></button>
+				<button type="button" class="seite-plus" :disabled="disabled || seitenVoll" :title="$t('seiteAmAnfang')" :aria-label="$t('seiteAmAnfang')" @click="seitePlus('anfang')" v-if="!lectureSeule">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12" /></svg>
+				</button>
+				<button type="button" class="seite-punkt" :disabled="disabled" :title="$t('page') + ' ' + index" :aria-label="$t('page') + ' ' + index" :aria-current="page === index ? 'page' : null" :class="{'selectionne': page === index}" @click="afficherPage(index)" @mouseenter="seiteVorschauZeigen(index, $event)" @mouseleave="seiteVorschauVerbergen" @focus="seiteVorschauZeigen(index, $event)" @blur="seiteVorschauVerbergen" v-for="index in pages.length" :key="'page_' + index" ></button>
+				<button type="button" class="seite-plus" :disabled="disabled || seitenVoll" :title="$t('seiteAmEnde')" :aria-label="$t('seiteAmEnde')" @click="seitePlus('ende')" v-if="!lectureSeule">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12" /></svg>
+				</button>
 			</div>
+		</div>
+
+		<div id="seiten-vorschau" v-if="seiteVorschau && vorschauDaten" :style="{ top: seiteVorschauPosition.top + 'px', right: seiteVorschauPosition.right + 'px' }" aria-hidden="true" :data-html2canvas-ignore="true">
+			<div class="vorschau-rahmen" :style="vorschauDaten.rahmen">
+				<div class="vorschau-flaeche" :style="vorschauDaten.flaeche">
+					<svg class="vorschau-striche" :width="vorschauDaten.w" :height="vorschauDaten.h" :viewBox="'0 0 ' + vorschauDaten.w + ' ' + vorschauDaten.h">
+						<polyline v-for="st in vorschauDaten.striche" :key="'st' + st.n" :points="st.pts" fill="none" :stroke="st.farbe" :stroke-width="st.breite" :stroke-opacity="st.deckkraft" stroke-linecap="round" stroke-linejoin="round" />
+					</svg>
+					<div class="vorschau-fenster" v-for="f in vorschauDaten.fenster" :key="'vf' + f.id" :style="f.style"><NavIcone :name="f.type" /></div>
+				</div>
+			</div>
+			<span class="vorschau-titel">{{ $t('page') }} {{ vorschauDaten.nummer }}</span>
 		</div>
 
 		<Annotation ref="annotation" :panneaux="panneaux" :annotations="annotations" :largeur="largeur" :hauteur="hauteur" :nav="nav" @fermer="arreterAnnoter" @outilDeplacer="definirOutilDeplacer" v-if="annotation" />
@@ -460,11 +478,12 @@ import { saveAs } from 'file-saver'
 import imagesLoaded from 'imagesloaded'
 import sauvegarde from './sauvegarde.js'
 import navOrdre from './navOrdre.js'
+import seiten from './seiten.js'
 import { lecteur, recupererDonneesLecteur, genererHtml, recupererRessource } from '@/lecteur'
 
 export default {
 	name: 'App',
-	mixins: [sauvegarde, navOrdre],
+	mixins: [sauvegarde, navOrdre, seiten],
 	provide () {
 		return {
 			app: this
@@ -533,7 +552,7 @@ export default {
 			alerte: false,
 			largeur: 0,
 			hauteur: 0,
-			pages: [{ fond: './static/img/quadrillage.png', grille: {}, annotations: {}, annotation: false }],
+			pages: [{ fond: './static/img/quadrillage.png', grille: {}, annotations: {}, annotation: false }, { fond: './static/img/lineatur-haeuschen.svg', grille: {}, annotations: {}, annotation: false }, { fond: './static/img/lavande.jpg', grille: {}, annotations: {}, annotation: false }],
 			page: 1,
 			chargementPage: false,
 			modules: ['codeqr', 'texte', 'image', 'galerie', 'document', 'audio', 'video', 'lien', 'iframe', 'nuage', 'tirage-texte', 'tirage-image', 'histoire', 'plateau', 'des', 'feu', 'modalites', 'groupes', 'chrono', 'rebours', 'horloge', 'calendrier', 'retroaction', 'grille'],
@@ -610,48 +629,7 @@ export default {
 			return this.fondEcriture && page && page.echelleFond > 0 ? page.echelleFond : 1
 		},
 		styleFond () {
-			const image = 'url(' + recupererRessource(this.fond) + ')'
-			const e = this.echelleFond
-			// Höhe der Musterkachel in px (Originalgröße)
-			// Muss der tatsächlichen Bildhöhe entsprechen (SVG: height-Attribut), sonst wachsen Zeichnungen nicht passend mit
-			const hauteurs = { 'partition.png': 150, 'lineatur-haeuschen.svg': 180, 'lineatur-haeuschen-gross.svg': 288, 'seyes.png': 80, 'quadrillage-grand.png': 60, 'quadrillage-gris-grand.png': 60 }
-			const nom = this.fond.split('/').pop()
-			const taille = 'auto ' + ((hauteurs[nom] || 30) * e) + 'px'
-			const d = this.decalageFond
-			const centre = 'calc(50% + ' + d.x + 'px) calc(50% + ' + d.y + 'px)'
-			if (this.fond.substring(0, 1) === '#') {
-				return { 'background-color': this.fond }
-			} else if (istBlatt(this.fond)) {
-				// Blatt mit fester Breite: Rand links und rechts, Muster beginnt am linken Blattrand, nur senkrecht verschiebbar.
-				// Hinweis: Prozentwerte in background-position beziehen sich auf (Fläche − Bild), daher hier feste Pixelwerte.
-				const largeur = this.largeur || window.innerWidth
-				const b = blattBreite(largeur)
-				const gauche = Math.round((largeur - b) / 2)
-				const droite = gauche + b
-				const rand = 'linear-gradient(to right, #dde3e5 0, #dde3e5 ' + (gauche - 1) + 'px, #b9c4c8 ' + (gauche - 1) + 'px, #b9c4c8 ' + gauche + 'px, transparent ' + gauche + 'px, transparent ' + droite + 'px, #b9c4c8 ' + droite + 'px, #b9c4c8 ' + (droite + 1) + 'px, #dde3e5 ' + (droite + 1) + 'px, #dde3e5 100%)'
-				const y = this.fond.includes('/img/lineatur-haeuschen') ? d.y + 'px' : 'calc(50% + ' + d.y + 'px)'
-				if (this.fond.includes('/img/lineatur-haeuschen')) {
-					// Häuschen auch am Zeilenende: rechte Hauswand genau am rechten Blattrand
-					const h = (hauteurs[nom] || 180) * e
-					const haus = 'url(' + recupererRessource(this.fond.replace(/lineatur-haeuschen(-gross)?\.svg/, 'lineatur-haeuschen-ende.svg')) + ')'
-					const xHaus = Math.round(droite - 50 * h / 180)
-					// Linkes Haus genau am linken Blattrand (die Kachel hat links 24 Einheiten Weißraum)
-					const xKachel = Math.round(gauche - 24 * h / 180)
-					return { 'background-color': '#ffffff', 'background-image': rand + ', ' + haus + ', ' + image, 'background-size': '100% 100%, auto ' + h + 'px, ' + taille, 'background-repeat': 'no-repeat, repeat-y, repeat', 'background-position': '0 0, ' + xHaus + 'px ' + y + ', ' + xKachel + 'px ' + y }
-				}
-				return { 'background-color': '#ffffff', 'background-image': rand + ', ' + image, 'background-size': '100% 100%, ' + taille, 'background-repeat': 'no-repeat, repeat', 'background-position': '0 0, ' + gauche + 'px ' + y }
-			} else if (this.fond.includes('/img/partition.png')) {
-				// Notensysteme: 5 Linien im Abstand von 18 px, Systeme 150 px auseinander (Medienzentrum MTK)
-				return { 'background-color': '#ffffff', 'background-image': image, 'background-size': taille, 'background-repeat': 'repeat', 'background-position': centre }
-			} else if (this.fond.includes('/img/lineatur-haeuschen')) {
-				return { 'background-color': '#ffffff', 'background-image': image, 'background-size': taille, 'background-repeat': 'repeat', 'background-position': d.x + 'px ' + d.y + 'px' }
-			} else if (this.fond.includes('/img/seyes.png')) {
-				return { 'background-color': '#ffffff', 'background-image': image, 'background-size': taille, 'background-repeat': 'repeat', 'background-position': centre }
-			} else if (this.fond.split('.').pop() === 'png') {
-				return { 'background-image': image, 'background-size': taille, 'background-repeat': 'repeat', 'background-position': centre }
-			} else {
-				return { 'background-image': image }
-			}
+			return this.styleFondFuer(this.fond, this.decalageFond, this.echelleFond)
 		},
 		grille () {
 			return this.pages[this.page - 1].grille
@@ -1225,6 +1203,48 @@ export default {
 		window.removeEventListener('beforeunload', this.quitterPage, false)
 	},
 	methods: {
+		styleFondFuer (fondSeite, d, e) {
+			const image = 'url(' + recupererRessource(fondSeite) + ')'
+			// Höhe der Musterkachel in px (Originalgröße)
+			// Muss der tatsächlichen Bildhöhe entsprechen (SVG: height-Attribut), sonst wachsen Zeichnungen nicht passend mit
+			const hauteurs = { 'partition.png': 150, 'lineatur-haeuschen.svg': 180, 'lineatur-haeuschen-gross.svg': 288, 'seyes.png': 80, 'quadrillage-grand.png': 60, 'quadrillage-gris-grand.png': 60 }
+			const nom = fondSeite.split('/').pop()
+			const taille = 'auto ' + ((hauteurs[nom] || 30) * e) + 'px'
+			const centre = 'calc(50% + ' + d.x + 'px) calc(50% + ' + d.y + 'px)'
+			if (fondSeite.substring(0, 1) === '#') {
+				return { 'background-color': fondSeite }
+			} else if (istBlatt(fondSeite)) {
+				// Blatt mit fester Breite: Rand links und rechts, Muster beginnt am linken Blattrand, nur senkrecht verschiebbar.
+				// Hinweis: Prozentwerte in background-position beziehen sich auf (Fläche − Bild), daher hier feste Pixelwerte.
+				const largeur = this.largeur || window.innerWidth
+				const b = blattBreite(largeur)
+				const gauche = Math.round((largeur - b) / 2)
+				const droite = gauche + b
+				const rand = 'linear-gradient(to right, #dde3e5 0, #dde3e5 ' + (gauche - 1) + 'px, #b9c4c8 ' + (gauche - 1) + 'px, #b9c4c8 ' + gauche + 'px, transparent ' + gauche + 'px, transparent ' + droite + 'px, #b9c4c8 ' + droite + 'px, #b9c4c8 ' + (droite + 1) + 'px, #dde3e5 ' + (droite + 1) + 'px, #dde3e5 100%)'
+				const y = fondSeite.includes('/img/lineatur-haeuschen') ? d.y + 'px' : 'calc(50% + ' + d.y + 'px)'
+				if (fondSeite.includes('/img/lineatur-haeuschen')) {
+					// Häuschen auch am Zeilenende: rechte Hauswand genau am rechten Blattrand
+					const h = (hauteurs[nom] || 180) * e
+					const haus = 'url(' + recupererRessource(fondSeite.replace(/lineatur-haeuschen(-gross)?\.svg/, 'lineatur-haeuschen-ende.svg')) + ')'
+					const xHaus = Math.round(droite - 50 * h / 180)
+					// Linkes Haus genau am linken Blattrand (die Kachel hat links 24 Einheiten Weißraum)
+					const xKachel = Math.round(gauche - 24 * h / 180)
+					return { 'background-color': '#ffffff', 'background-image': rand + ', ' + haus + ', ' + image, 'background-size': '100% 100%, auto ' + h + 'px, ' + taille, 'background-repeat': 'no-repeat, repeat-y, repeat', 'background-position': '0 0, ' + xHaus + 'px ' + y + ', ' + xKachel + 'px ' + y }
+				}
+				return { 'background-color': '#ffffff', 'background-image': rand + ', ' + image, 'background-size': '100% 100%, ' + taille, 'background-repeat': 'no-repeat, repeat', 'background-position': '0 0, ' + gauche + 'px ' + y }
+			} else if (fondSeite.includes('/img/partition.png')) {
+				// Notensysteme: 5 Linien im Abstand von 18 px, Systeme 150 px auseinander (Medienzentrum MTK)
+				return { 'background-color': '#ffffff', 'background-image': image, 'background-size': taille, 'background-repeat': 'repeat', 'background-position': centre }
+			} else if (fondSeite.includes('/img/lineatur-haeuschen')) {
+				return { 'background-color': '#ffffff', 'background-image': image, 'background-size': taille, 'background-repeat': 'repeat', 'background-position': d.x + 'px ' + d.y + 'px' }
+			} else if (fondSeite.includes('/img/seyes.png')) {
+				return { 'background-color': '#ffffff', 'background-image': image, 'background-size': taille, 'background-repeat': 'repeat', 'background-position': centre }
+			} else if (fondSeite.split('.').pop() === 'png') {
+				return { 'background-image': image, 'background-size': taille, 'background-repeat': 'repeat', 'background-position': centre }
+			} else {
+				return { 'background-image': image }
+			}
+		},
 		definirLibelleModule (court, complet) {
 			return complet.toLowerCase().startsWith(court.toLowerCase()) ? complet : court + ', ' + complet
 		},
@@ -1618,6 +1638,7 @@ export default {
 			this.menu = true
 		},
 		fermerMenu () {
+			this.seiteNeuPosition = ''
 			this.menuFonds = false
 			this.menu = false
 			this.gererFocus()
@@ -2188,6 +2209,14 @@ export default {
 				nav.classList.add('compact')
 			}
 			document.documentElement.style.setProperty('--hauteur-nav', nav.offsetHeight + 'px')
+			// Logo unten links auf Höhe der Symbole der untersten Knopfreihe
+			const icones = Array.from(nav.querySelectorAll('button .icone')).filter((el) => el.offsetParent)
+			if (icones.length > 0) {
+				const navRect = nav.getBoundingClientRect()
+				const unterste = icones.reduce((a, b) => (b.getBoundingClientRect().top > a.getBoundingClientRect().top ? b : a))
+				const r = unterste.getBoundingClientRect()
+				nav.style.setProperty('--logo-mitte', Math.round(navRect.bottom - (r.top + r.height / 2)) + 'px')
+			}
 		},
 		activerDefilementHorizontal () {
 			const nav = document.querySelector('nav')

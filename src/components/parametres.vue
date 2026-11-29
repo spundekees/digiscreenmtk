@@ -1,8 +1,8 @@
 <template>
 	<div id="conteneur-menu">
-		<div id="menu-parametres" class="menu" role="dialog" aria-modal="true" :aria-label="app.menuFonds ? $t('hintergruende') : $t('options')" @keydown="gererClavierParametres" :class="{'ouvert': ouvert, 'nur-fonds': app.menuFonds}">
+		<div id="menu-parametres" class="menu" role="dialog" aria-modal="true" :aria-label="app.menuFonds ? (app.seiteNeuPosition ? $t('neueSeiteHintergrund') : $t('hintergruende')) : $t('options')" @keydown="gererClavierParametres" :class="{'ouvert': ouvert, 'nur-fonds': app.menuFonds}">
 			<header>
-				<span class="titre">{{ app.menuFonds ? $t('hintergruende') : $t('options') }}</span>
+				<span class="titre">{{ app.menuFonds ? (app.seiteNeuPosition ? $t('neueSeiteHintergrund') : $t('hintergruende')) : $t('options') }}</span>
 				<button type="button" class="fermer" :title="$t('fermer')" :aria-label="$t('fermer')" @click="app.fermerMenu"><i class="material-icons" aria-hidden="true">close</i></button>
 			</header>
 			<div class="conteneur">
@@ -329,6 +329,12 @@ export default {
 			document.querySelector('#' + id)?.click()
 		},
 		modifierFond (fond) {
+			if (this.app.seiteNeuPosition) {
+				// „+“ in der Seitensteuerung: neue Seite mit diesem Hintergrund anlegen
+				this.app.neueSeite(fond)
+				this.app.fermerMenu()
+				return
+			}
 			const index = this.app.page - 1
 			this.app.pages[index].fond = fond
 			this.app.notification = { type: 'succes', message: this.$t('arrierePlanModifie'), duree: 1500 }

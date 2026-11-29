@@ -596,14 +596,14 @@ main {
 	pointer-events: none;
 }
 
-#pages div {
+#pages > div {
 	padding: 0.7rem 0.35rem;
 	background: rgba(0, 0, 0, 0.15);
 	border-radius: 1.3rem;
 	pointer-events: auto;
 }
 
-#pages button {
+#pages button.seite-punkt {
 	display: block;
 	width: 1.5rem;
 	height: 1.5rem;
@@ -614,7 +614,7 @@ main {
 	cursor: pointer;
 }
 
-#pages button:last-child {
+#pages button.seite-punkt:last-of-type {
 	margin-bottom: 0;
 }
 
@@ -1615,9 +1615,10 @@ nav .separateur {
 /* MTK-Logo links in der unteren Leiste */
 nav .logo-nav {
 	position: absolute;
-	left: 1rem;
-	top: 50%;
-	transform: translateY(-50%);
+	left: 0.6rem;
+	top: auto;
+	bottom: var(--logo-mitte, 4rem);
+	transform: translateY(50%);
 	box-sizing: content-box;
 	height: 3.8rem;
 	width: auto;
@@ -1778,3 +1779,110 @@ nav .actif .icone:has(.nav-icone) {
 .nav-icone .sy { stroke: #ffd23f; stroke-width: 3; fill: none; }
 .nav-icone .sr { stroke: #e5484d; stroke-width: 3; fill: none; stroke-linecap: round; }
 .nav-icone .gz { stroke: #1d2b2f; stroke-width: 3; stroke-dasharray: 2.3 2.3; fill: none; }
+
+/* Seitensteuerung: Plus-Knöpfe und Vorschau (Medienzentrum MTK) */
+#pages > div {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	max-height: 100%;
+	overflow-y: auto;
+	scrollbar-width: none;
+}
+
+#pages button.seite-plus {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.2rem;
+	height: 2.2rem;
+	margin: 0 0 1.2rem;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: rgba(0, 0, 0, 0.15) 0 1px 3px 0;
+	cursor: pointer;
+}
+
+#pages button.seite-plus:last-child {
+	margin: 1.2rem 0 0;
+}
+
+#pages button.seite-plus svg {
+	width: 1.6rem;
+	height: 1.6rem;
+	stroke: #00707a;
+	stroke-width: 2.6;
+	stroke-linecap: round;
+	fill: none;
+}
+
+#pages button.seite-plus:hover:not(:disabled),
+#pages button.seite-plus:focus-visible {
+	background: #e5f9f9;
+}
+
+#pages button.seite-plus:disabled {
+	opacity: 0.4;
+	cursor: default;
+}
+
+#seiten-vorschau {
+	position: fixed;
+	z-index: 10010;
+	transform: translateY(-50%);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.6rem;
+	background: #fff;
+	border-radius: 1rem;
+	box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+	pointer-events: none;
+}
+
+#seiten-vorschau .vorschau-rahmen {
+	position: relative;
+	overflow: hidden;
+	border-radius: 0.5rem;
+	border: 1px solid #d5dfe1;
+	background: #fff;
+}
+
+#seiten-vorschau .vorschau-flaeche {
+	position: absolute;
+	left: 0;
+	top: 0;
+	transform-origin: 0 0;
+}
+
+#seiten-vorschau .vorschau-striche {
+	position: absolute;
+	left: 0;
+	top: 0;
+}
+
+#seiten-vorschau .vorschau-fenster {
+	position: absolute;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: #fff;
+	border: 4px solid #00ced1;
+	border-radius: 14px;
+	box-sizing: border-box;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+#seiten-vorschau .vorschau-fenster .nav-icone {
+	width: min(60%, 140px);
+	height: min(60%, 140px);
+}
+
+#seiten-vorschau .vorschau-titel {
+	font-size: 1.3rem;
+	font-weight: 700;
+	color: #1d2b2f;
+}
