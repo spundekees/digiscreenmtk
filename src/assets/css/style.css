@@ -1732,3 +1732,49 @@ nav button.module-ziehen {
 nav.modules-sortieren button[data-module]:not(.module-ziehen) {
 	opacity: 0.75;
 }
+
+/* Farbige Leisten-Icons (Medienzentrum MTK) */
+nav .icone .nav-icone {
+	display: block;
+	width: 2.6rem;
+	height: 2.6rem;
+	margin: 0 auto;
+}
+
+nav.compact .icone .nav-icone {
+	width: 2.4rem;
+	height: 2.4rem;
+}
+
+nav .icone:has(.nav-icone) {
+	padding: 0.6rem 0;
+}
+
+nav.compact .icone:has(.nav-icone) {
+	padding: 0.5rem 0;
+}
+
+nav .actif .icone:has(.nav-icone) {
+	background: #e5f9f9;
+	box-shadow: inset 0 0 0 0.2rem #1bc5a3;
+}
+
+.nav-icone .k { stroke: #1d2b2f; stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
+.nav-icone .kk { stroke: #1d2b2f; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+.nav-icone .kd { stroke: #1d2b2f; stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; }
+.nav-icone .t { stroke: #00a3a6; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.nav-icone .t2 { stroke: #3fa36a; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.nav-icone .b { stroke: #4f80c0; stroke-width: 2; fill: none; stroke-linecap: round; }
+.nav-icone .bl { stroke: #1f5fbf; stroke-width: 2.4; fill: none; stroke-linecap: round; }
+.nav-icone .o { stroke: #f39200; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.nav-icone .w { stroke: #fff; stroke-width: 1.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.nav-icone .w2 { stroke: #fff; stroke-width: 1.8; fill: none; stroke-linecap: round; }
+.nav-icone .g { stroke: #5a6b70; stroke-width: 2; fill: none; stroke-linecap: round; }
+.nav-icone .r { stroke: #e5484d; stroke-width: 1.8; fill: none; stroke-linecap: round; }
+.nav-icone .lb { stroke: #6f9ad6; stroke-width: 0.8; fill: none; }
+.nav-icone .lr { stroke: #e5484d; stroke-width: 0.9; fill: none; }
+.nav-icone .kdash { stroke: #00a3a6; stroke-width: 1.3; stroke-dasharray: 2 1.5; }
+.nav-icone .sg { stroke: #3fa36a; stroke-width: 3; fill: none; }
+.nav-icone .sy { stroke: #ffd23f; stroke-width: 3; fill: none; }
+.nav-icone .sr { stroke: #e5484d; stroke-width: 3; fill: none; stroke-linecap: round; }
+.nav-icone .gz { stroke: #1d2b2f; stroke-width: 3; stroke-dasharray: 2.3 2.3; fill: none; }
