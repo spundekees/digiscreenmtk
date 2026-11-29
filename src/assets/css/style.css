@@ -1641,7 +1641,7 @@ nav .logo-nav {
 }
 
 /* Menü nur mit der Hintergrundauswahl (Button „Hintergründe“, Medienzentrum MTK) */
-#menu-parametres.nur-fonds .contenu > *:not(#libelle-parametres-1):not(.fond) {
+#menu-parametres.nur-fonds .contenu > *:not(#libelle-parametres-1):not(.fond):not(.recherche):not(.fond-hinweis):not(.pdf-auswahl) {
 	display: none !important;
 }
 
@@ -1885,4 +1885,76 @@ nav .actif .icone:has(.nav-icone) {
 	font-size: 1.3rem;
 	font-weight: 700;
 	color: #1d2b2f;
+}
+
+/* Eigener Hintergrund: Bild oder PDF (Medienzentrum MTK) */
+#menu-parametres .fond .fond-hochladen {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: #e5f9f9;
+	border: 2px dashed #00a3a6;
+	color: #00707a;
+	cursor: pointer;
+}
+
+#menu-parametres .fond .fond-hochladen i {
+	font-size: 3rem;
+}
+
+#menu-parametres .fond-hinweis {
+	margin: 0.4rem 0 1.2rem;
+	font-size: 1.3rem;
+	color: #5a6b70;
+}
+
+#menu-parametres .pdf-auswahl {
+	display: flex;
+	flex-direction: column;
+	gap: 0.8rem;
+	margin-bottom: 1.6rem;
+	padding: 1rem;
+	border-radius: 0.8rem;
+	background: #f3f7f8;
+}
+
+#menu-parametres .pdf-auswahl .pdf-titel {
+	font-weight: 700;
+	font-size: 1.4rem;
+}
+
+#menu-parametres .pdf-seiten {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.8rem;
+}
+
+#menu-parametres .pdf-seiten button {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.3rem;
+	padding: 0.4rem;
+	border: 1px solid #d5dfe1;
+	border-radius: 0.6rem;
+	background: #fff;
+	cursor: pointer;
+	font-size: 1.2rem;
+}
+
+#menu-parametres .pdf-seiten button:hover,
+#menu-parametres .pdf-seiten button:focus-visible {
+	border-color: #00ced1;
+	box-shadow: 0 0 0 2px #00ced1;
+}
+
+#menu-parametres .pdf-seiten img {
+	display: block;
+	width: 6.4rem;
+	height: auto;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+#menu-parametres .pdf-abbrechen {
+	align-self: flex-start;
 }

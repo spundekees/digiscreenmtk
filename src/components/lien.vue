@@ -115,12 +115,12 @@ export default {
 				this.chargementIcone = true
 				const xhr = new XMLHttpRequest()
 				xhr.onload = () => {
-					if (xhr.status === 200) {
-						this.afficherLien(url, xhr.responseText)
-					}
+					// Ohne PHP (z. B. GitHub Pages) oder bei Fehlern: Standardsymbol
+					this.afficherLien(url, xhr.status === 200 && !xhr.responseText.includes('<') ? xhr.responseText.trim() : '')
 					this.chargementIcone = false
 				}
 				xhr.onerror = () => {
+					this.afficherLien(url, '')
 					this.chargementIcone = false
 				}
 				xhr.open('POST', window.location.href.split('?')[0] + 'inc/recuperer_icone.php', true)

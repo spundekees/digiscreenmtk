@@ -74,6 +74,18 @@
 							<span role="button" tabindex="0" :title="$t('selectionnerCouleur')" :aria-label="$t('selectionnerCouleur')" @keydown.enter.space.prevent="activerInput('couleur-fond-page')" @click="activerInput('couleur-fond-page')"><i class="material-icons" aria-hidden="true">colorize</i></span>
 							<input id="couleur-fond-page" type="color" value="#001d1d">
 						</span>
+						<button type="button" class="couleur-fond fond-hochladen" :title="$t('eigenerHintergrund')" :aria-label="$t('eigenerHintergrund')" @click="activerInput('televerser-fond')"><i class="material-icons" aria-hidden="true">upload_file</i></button>
+					</div>
+					<p class="fond-hinweis">{{ $t('eigenerHintergrundHinweis') }}</p>
+					<div class="pdf-auswahl" v-if="pdfLaedt || pdfSeiten.length > 0" role="group" :aria-label="$t('pdfSeiteWaehlen')">
+						<span class="pdf-titel">{{ pdfLaedt ? $t('pdfWirdGeladen') : $t('pdfSeiteWaehlen') }}</span>
+						<div class="pdf-seiten">
+							<button type="button" v-for="s in pdfSeiten" :key="'pdf' + s.nummer" :title="$t('page') + ' ' + s.nummer" :aria-label="$t('page') + ' ' + s.nummer" :disabled="pdfLaedt" @click="pdfSeiteWaehlen(s.nummer)">
+								<img :src="s.bild" alt="">
+								<span>{{ s.nummer }}</span>
+							</button>
+						</div>
+						<button type="button" class="bouton-secondaire pdf-abbrechen" v-if="!pdfLaedt" @click="pdfSchliessen">{{ $t('annuler') }}</button>
 					</div>
 
 					<div class="recherche">
@@ -82,7 +94,7 @@
 							<button type="button" class="bouton-secondaire" :title="$t('rechercher')" :aria-label="$t('rechercher')" @click="valider" v-if="pixabayAPIKey !== ''"><i class="material-icons" aria-hidden="true">search</i></button>
 							<button type="button" class="bouton-secondaire" :title="$t('valider')" :aria-label="$t('valider')" @click="valider" v-else><i class="material-icons" aria-hidden="true">check</i></button>
 							<span role="button" class="bouton-secondaire" tabindex="0" :title="$t('selectionnerImage')" :aria-label="$t('selectionnerImage')" @keydown.enter.space.prevent="activerInput('televerser-fond')" @click="activerInput('televerser-fond')"><i class="material-icons" aria-hidden="true">upload_file</i></span>
-							<input id="televerser-fond" type="file" @change="televerserImage" style="display: none" accept=".jpg, .jpeg, .png, .gif">
+							<input id="televerser-fond" type="file" @change="televerserFondFichier" style="display: none" accept=".jpg, .jpeg, .png, .gif, .webp, .pdf, image/jpeg, image/png, image/gif, image/webp, application/pdf">
 						</div>
 						<div class="resultats" v-if="Object.keys(resultats).length > 0">
 							<button type="button" class="item" :title="$t('selectionnerImageRecherche', { image: image.id })" :aria-label="$t('selectionnerImageRecherche', { image: image.id })" :data-w="image.previewWidth" :data-h="image.previewHeight" v-for="(image, index) in resultats.hits" @click="modifierFond(image.previewURL.replace('_150', '_1280'))" :key="'image_' + index">
@@ -198,6 +210,7 @@
 <script>
 import { VueDraggableNext } from 'vue-draggable-next'
 import imagesLoaded from 'imagesloaded'
+import pdfFond from './pdfFond.js'
 
 const listeModules = Object.freeze([
 	{ id: 'module_codeqr', valeur: 'codeqr', cle: 'codeqr' },
@@ -253,6 +266,7 @@ const listeModules = Object.freeze([
 
 export default {
 	name: 'MParametres',
+	mixins: [pdfFond],
 	inject: ['app'],
 	components: {
 		draggable: VueDraggableNext

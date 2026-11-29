@@ -1241,6 +1241,9 @@ export default {
 				return { 'background-color': '#ffffff', 'background-image': image, 'background-size': taille, 'background-repeat': 'repeat', 'background-position': centre }
 			} else if (fondSeite.split('.').pop() === 'png') {
 				return { 'background-image': image, 'background-size': taille, 'background-repeat': 'repeat', 'background-position': centre }
+			} else if (/^data:image\/(webp|png)/.test(fondSeite)) {
+				// Eigenes Dokument (PDF-Seite, PNG): ganz zeigen, auf Weiß, nicht beschneiden
+				return { 'background-color': '#ffffff', 'background-image': image, 'background-size': 'contain', 'background-repeat': 'no-repeat', 'background-position': 'center' }
 			} else {
 				return { 'background-image': image }
 			}
