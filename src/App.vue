@@ -1299,22 +1299,25 @@ export default {
 			}
 			// Eingeklappte Panels: auf niedrigen Bildschirmen gleichmäßig zusammenrücken, damit sie über der Leiste bleiben
 			const rem = parseFloat(window.getComputedStyle(document.documentElement).fontSize) || 16
-			const eingeklappt = donnees.panneaux.filter(panneau => panneau.statut === 'min' && panneau.page === donnees.page).sort((a, b) => a.y - b.y)
-			if (eingeklappt.length > 1) {
-				const y0 = eingeklappt[0].y
-				const yMax = eingeklappt[eingeklappt.length - 1].y
-				// Platz für die (ggf. zweizeilige) Leiste unten freihalten
-				const grenze = document.body.clientHeight - Math.max(7.5 * rem, 130) - 3 * rem - 8
-				if (yMax > grenze && yMax > y0) {
-					const k = Math.max((grenze - y0) / (yMax - y0), 0)
-					eingeklappt.forEach((panneau) => {
-						panneau.y = y0 + (panneau.y - y0) * k
-						if (panneau.position) {
-							panneau.position.y = panneau.y
-						}
-					})
+			const seiten = [...new Set(donnees.panneaux.map(panneau => panneau.page))]
+			seiten.forEach((seite) => {
+				const eingeklappt = donnees.panneaux.filter(panneau => panneau.statut === 'min' && panneau.page === seite).sort((a, b) => a.y - b.y)
+				if (eingeklappt.length > 1) {
+					const y0 = eingeklappt[0].y
+					const yMax = eingeklappt[eingeklappt.length - 1].y
+					// Platz für die (ggf. zweizeilige) Leiste unten freihalten
+					const grenze = document.body.clientHeight - Math.max(7.5 * rem, 130) - 3 * rem - 8
+					if (yMax > grenze && yMax > y0) {
+						const k = Math.max((grenze - y0) / (yMax - y0), 0)
+						eingeklappt.forEach((panneau) => {
+							panneau.y = y0 + (panneau.y - y0) * k
+							if (panneau.position) {
+								panneau.position.y = panneau.y
+							}
+						})
+					}
 				}
-			}
+			})
 			this.chargerDonnees(donnees, pageAAfficher, true)
 			this.importTermine = false
 			if (modulesEigene) {
