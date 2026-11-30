@@ -116,6 +116,9 @@
 						<line x1="0" :y1="u.r * 0.14" x2="0" :y2="-u.r * 0.82" stroke="transparent" :stroke-width="Math.max(26, u.r * 0.14)" stroke-linecap="round" />
 						<line class="uhr-minute" x1="0" :y1="u.r * 0.12" x2="0" :y2="-u.r * 0.8" :stroke-width="u.r * 0.04" />
 					</g>
+					<g class="uhr-sekunde" :transform="'rotate(' + uhrWinkelSekunde() + ')'" v-if="u.live">
+						<line x1="0" :y1="u.r * 0.16" x2="0" :y2="-u.r * 0.86" :stroke-width="Math.max(1.5, u.r * 0.014)" />
+					</g>
 					<circle class="uhr-mitte" :r="u.r * 0.055" />
 					<g class="uhr-griff" :transform="'translate(' + (u.r * 0.82) + ' ' + (u.r * 0.82) + ')'" @pointerdown="uhrGesteDebut($event, u, 'taille')">
 						<title>{{ $t('uhrGroesse') }}</title>
@@ -127,15 +130,22 @@
 						<circle r="16" fill="#fff" stroke="#d0021b" stroke-width="1.5" />
 						<path d="M-5.5 -5.5L5.5 5.5M5.5 -5.5L-5.5 5.5" stroke="#d0021b" stroke-width="2.2" stroke-linecap="round" />
 					</g>
-					<g class="uhr-griff" :transform="'translate(-40 ' + (u.r * (u.mitMin !== false ? 1.2 : 1) + 26) + ')'" role="switch" tabindex="0" :aria-checked="u.mitMin !== false ? 'true' : 'false'" :aria-label="$t('uhrMinutenZahlen')" @pointerdown.stop.prevent @click="uhrUmschaltenMinuten(u)" @keydown.enter.prevent="uhrUmschaltenMinuten(u)" @keydown.space.prevent="uhrUmschaltenMinuten(u)">
+					<g class="uhr-griff" :transform="'translate(-84 ' + (u.r * (u.mitMin !== false ? 1.2 : 1) + 26) + ')'" role="switch" tabindex="0" :aria-checked="u.mitMin !== false ? 'true' : 'false'" :aria-label="$t('uhrMinutenZahlen')" @pointerdown.stop.prevent @click="uhrUmschaltenMinuten(u)" @keydown.enter.prevent="uhrUmschaltenMinuten(u)" @keydown.space.prevent="uhrUmschaltenMinuten(u)">
 						<title>{{ $t('uhrMinutenZahlen') }}</title>
 						<rect x="-34" y="-14" width="68" height="28" rx="14" :fill="u.mitMin !== false ? '#e3ecf8' : '#fff'" stroke="#2e63ae" stroke-width="1.5" />
 						<text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#2e63ae" :text-decoration="u.mitMin !== false ? '' : 'line-through'">5–60</text>
 					</g>
-					<g class="uhr-griff" :transform="'translate(40 ' + (u.r * (u.mitMin !== false ? 1.2 : 1) + 26) + ')'" role="switch" tabindex="0" :aria-checked="u.mit24 ? 'true' : 'false'" :aria-label="$t('uhr24')" @pointerdown.stop.prevent @click="uhrUmschalten24(u)" @keydown.enter.prevent="uhrUmschalten24(u)" @keydown.space.prevent="uhrUmschalten24(u)">
+					<g class="uhr-griff" :transform="'translate(84 ' + (u.r * (u.mitMin !== false ? 1.2 : 1) + 26) + ')'" role="switch" tabindex="0" :aria-checked="u.mit24 ? 'true' : 'false'" :aria-label="$t('uhr24')" @pointerdown.stop.prevent @click="uhrUmschalten24(u)" @keydown.enter.prevent="uhrUmschalten24(u)" @keydown.space.prevent="uhrUmschalten24(u)">
 						<title>{{ $t('uhr24') }}</title>
 						<rect x="-34" y="-14" width="68" height="28" rx="14" :fill="u.mit24 ? '#ffe5e5' : '#fff'" stroke="#d0021b" stroke-width="1.5" />
 						<text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#d0021b" :text-decoration="u.mit24 ? '' : 'line-through'">13–0</text>
+					</g>
+					<g class="uhr-griff" :transform="'translate(0 ' + (u.r * (u.mitMin !== false ? 1.2 : 1) + 26) + ')'" role="switch" tabindex="0" :aria-checked="u.live ? 'true' : 'false'" :aria-label="$t('uhrJetzt')" @pointerdown.stop.prevent @click="uhrJetztUmschalten(u)" @keydown.enter.prevent="uhrJetztUmschalten(u)" @keydown.space.prevent="uhrJetztUmschalten(u)">
+						<title>{{ $t('uhrJetzt') }}</title>
+						<rect x="-40" y="-14" width="80" height="28" rx="14" :fill="u.live ? '#00707a' : '#fff'" stroke="#00707a" stroke-width="1.5" />
+						<circle cx="-24" cy="0" r="7" fill="none" :stroke="u.live ? '#fff' : '#00707a'" stroke-width="1.6" />
+						<path d="M-24 -4V0L-21 2" fill="none" :stroke="u.live ? '#fff' : '#00707a'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+						<text x="8" y="1" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" :fill="u.live ? '#fff' : '#00707a'">{{ $t('uhrJetztKurz') }}</text>
 					</g>
 				</g>
 			</svg>

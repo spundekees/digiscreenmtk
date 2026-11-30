@@ -379,6 +379,8 @@
 	"lernuhr": "Añadir reloj didáctico",
 	"uhr24": "Mostrar/ocultar 13–0",
 	"uhrMinutenZahlen": "Mostrar/ocultar minutos 5–60",
+	"uhrJetzt": "Mostrar la hora actual (sigue hasta que se mueva una aguja)",
+	"uhrJetztKurz": "Ahora",
 	"uhrVerschieben": "Mover el reloj",
 	"uhrGroesse": "Cambiar el tamaño del reloj",
 	"uhrStunde": "Aguja horaria",

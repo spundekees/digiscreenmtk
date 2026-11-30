@@ -379,6 +379,8 @@
 	"lernuhr": "Lernuhr hinzufügen",
 	"uhr24": "Uhrzeiten 13–0 ein-/ausblenden",
 	"uhrMinutenZahlen": "Minuten 5–60 ein-/ausblenden",
+	"uhrJetzt": "Aktuelle Uhrzeit anzeigen (läuft weiter, bis ein Zeiger bewegt wird)",
+	"uhrJetztKurz": "Jetzt",
 	"uhrVerschieben": "Uhr verschieben",
 	"uhrGroesse": "Uhr vergrößern/verkleinern",
 	"uhrStunde": "Stundenzeiger",

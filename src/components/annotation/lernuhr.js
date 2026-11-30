@@ -17,16 +17,38 @@ const dessins = {}
 export default {
 	data () {
 		return {
-			uhrGeste: null
+			uhrGeste: null,
+			uhrJetztZeit: Date.now(),
+			uhrTakt: null
 		}
 	},
 	computed: {
 		uhren () {
 			return this.items.filter((item) => item && item.objet === 'uhr')
+		},
+		uhrenLive () {
+			return this.uhren.some((u) => u.live)
+		}
+	},
+	watch: {
+		uhrenLive: {
+			handler (an) {
+				// Taktgeber nur, solange mindestens eine Uhr die aktuelle Zeit zeigt
+				clearInterval(this.uhrTakt)
+				this.uhrTakt = null
+				if (an) {
+					this.uhrJetztZeit = Date.now()
+					this.uhrTakt = setInterval(() => {
+						this.uhrJetztZeit = Date.now()
+					}, 1000)
+				}
+			},
+			immediate: true
 		}
 	},
 	beforeUnmount () {
 		this.uhrGesteFin()
+		clearInterval(this.uhrTakt)
 	},
 	methods: {
 		uhrDessin (rayon) {
@@ -61,14 +83,41 @@ export default {
 			dessins[r] = { striche, dicke, zahlen, rot, minuten }
 			return dessins[r]
 		},
+		uhrMinutenJetzt () {
+			// Aktuelle Zeit in Minuten seit Mitternacht (mit Sekundenanteil, damit die Zeiger gleiten)
+			const d = new Date(this.uhrJetztZeit)
+			return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60
+		},
+		uhrMinuten (u) {
+			return u.live ? this.uhrMinutenJetzt() : u.m
+		},
 		uhrWinkelMinute (u) {
-			return (u.m % 60) * 6
+			return (this.uhrMinuten(u) % 60) * 6
 		},
 		uhrWinkelStunde (u) {
-			return (u.m % 720) / 2
+			return (this.uhrMinuten(u) % 720) / 2
+		},
+		uhrWinkelSekunde () {
+			return new Date(this.uhrJetztZeit).getSeconds() * 6
+		},
+		uhrJetztUmschalten (u) {
+			// Ein: Uhr zeigt die aktuelle Zeit und läuft mit. Aus: Uhr bleibt auf der aktuellen Zeit stehen.
+			if (u.live) {
+				this.uhrAnhalten(u)
+			} else {
+				this.uhrJetztZeit = Date.now()
+				u.live = true
+			}
+			this.enregistrer()
+		},
+		uhrAnhalten (u) {
+			if (u.live) {
+				u.m = Math.floor(this.uhrMinutenJetzt()) % 1440
+				u.live = false
+			}
 		},
 		uhrTexte (u) {
-			const minuten = ((Math.round(u.m) % 720) + 720) % 720
+			const minuten = (((u.live ? Math.floor(this.uhrMinutenJetzt()) : Math.round(u.m)) % 720) + 720) % 720
 			const h = Math.floor(minuten / 60)
 			return (h === 0 ? 12 : h) + ':' + String(minuten % 60).padStart(2, '0')
 		},
@@ -115,6 +164,10 @@ export default {
 			event.stopPropagation()
 			const p = this.zirkelPosition(event)
 			this.uhrNachVorne(u)
+			if (mode === 'minute' || mode === 'stunde') {
+				// Zeiger anfassen hält die mitlaufende Uhr an
+				this.uhrAnhalten(u)
+			}
 			this.uhrGeste = { u, mode, id: event.pointerId, ox: u.x - p.x, oy: u.y - p.y, a: this.uhrWinkel(u, p), r0: u.r, d0: Math.hypot(p.x - u.x, p.y - u.y), bouge: false }
 			window.addEventListener('pointermove', this.uhrGesteMouvement)
 			window.addEventListener('pointerup', this.uhrGesteFin)
@@ -162,13 +215,16 @@ export default {
 			g.u.x = Math.round(g.u.x)
 			g.u.y = Math.round(g.u.y)
 			g.u.r = Math.round(g.u.r)
-			if (g.bouge) {
+			if (g.bouge || g.mode === 'minute' || g.mode === 'stunde') {
 				this.enregistrer()
 			}
 		},
 		uhrClavier (event, u, mode) {
 			// Pfeiltasten drehen den Zeiger (Minute: 1 min, Stunde: 5 min; mit Umschalt mehr)
 			const pas = mode === 'minute' ? (event.shiftKey ? 5 : 1) : (event.shiftKey ? 60 : 5)
+			if (['ArrowRight', 'ArrowUp', 'ArrowLeft', 'ArrowDown'].includes(event.key)) {
+				this.uhrAnhalten(u)
+			}
 			if (event.key === 'ArrowRight' || event.key === 'ArrowUp') {
 				u.m = (u.m + pas) % 1440
 			} else if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') {

@@ -154,6 +154,12 @@
 	stroke-linecap: round;
 }
 
+#annotation #lernuhr .uhr-sekunde line {
+	stroke: #d0021b;
+	stroke-linecap: round;
+	pointer-events: none;
+}
+
 #annotation #lernuhr .uhr-mitte {
 	fill: #d0021b;
 	pointer-events: none;

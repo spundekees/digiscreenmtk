@@ -379,6 +379,8 @@
 	"lernuhr": "Dodaj sat za vježbu",
 	"uhr24": "Prikaži/sakrij 13–0",
 	"uhrMinutenZahlen": "Prikaži/sakrij minute 5–60",
+	"uhrJetzt": "Prikaži trenutno vrijeme (radi dok se ne pomakne kazaljka)",
+	"uhrJetztKurz": "Sada",
 	"uhrVerschieben": "Pomakni sat",
 	"uhrGroesse": "Promijeni veličinu sata",
 	"uhrStunde": "Kazaljka sati",

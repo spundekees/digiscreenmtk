@@ -379,6 +379,8 @@
 	"lernuhr": "Oefenklok toevoegen",
 	"uhr24": "13–0 tonen/verbergen",
 	"uhrMinutenZahlen": "Minuten 5–60 tonen/verbergen",
+	"uhrJetzt": "Huidige tijd tonen (loopt door tot een wijzer wordt bewogen)",
+	"uhrJetztKurz": "Nu",
 	"uhrVerschieben": "Klok verplaatsen",
 	"uhrGroesse": "Klok vergroten/verkleinen",
 	"uhrStunde": "Uurwijzer",

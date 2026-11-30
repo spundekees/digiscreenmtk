@@ -379,6 +379,8 @@
 	"lernuhr": "Aggiungi orologio didattico",
 	"uhr24": "Mostra/nascondi 13–0",
 	"uhrMinutenZahlen": "Mostra/nascondi minuti 5–60",
+	"uhrJetzt": "Mostra l'ora attuale (continua finché non si sposta una lancetta)",
+	"uhrJetztKurz": "Ora",
 	"uhrVerschieben": "Sposta l’orologio",
 	"uhrGroesse": "Ridimensiona l’orologio",
 	"uhrStunde": "Lancetta delle ore",

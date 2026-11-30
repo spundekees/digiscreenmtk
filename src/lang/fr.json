@@ -379,6 +379,8 @@
 	"lernuhr": "Ajouter une horloge",
 	"uhr24": "Afficher/masquer 13–0",
 	"uhrMinutenZahlen": "Afficher/masquer les minutes 5–60",
+	"uhrJetzt": "Afficher l'heure actuelle (continue jusqu'à ce qu'une aiguille soit déplacée)",
+	"uhrJetztKurz": "Maint.",
 	"uhrVerschieben": "Déplacer l’horloge",
 	"uhrGroesse": "Redimensionner l’horloge",
 	"uhrStunde": "Aiguille des heures",

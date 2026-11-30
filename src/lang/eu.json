@@ -544,6 +544,8 @@
 	"lernuhr": "Erloju didaktikoa gehitu",
 	"uhr24": "13–0 erakutsi/ezkutatu",
 	"uhrMinutenZahlen": "Minutuak 5–60 erakutsi/ezkutatu",
+	"uhrJetzt": "Erakutsi uneko ordua (orratz bat mugitu arte dabil)",
+	"uhrJetztKurz": "Orain",
 	"uhrVerschieben": "Erlojua mugitu",
 	"uhrGroesse": "Erlojuaren tamaina aldatu",
 	"uhrStunde": "Ordu-orratza",

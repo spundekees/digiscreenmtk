@@ -379,6 +379,8 @@
 	"lernuhr": "Add teaching clock",
 	"uhr24": "Show/hide hours 13–0",
 	"uhrMinutenZahlen": "Show/hide minutes 5–60",
+	"uhrJetzt": "Show current time (keeps running until a hand is moved)",
+	"uhrJetztKurz": "Now",
 	"uhrVerschieben": "Move clock",
 	"uhrGroesse": "Resize clock",
 	"uhrStunde": "Hour hand",
