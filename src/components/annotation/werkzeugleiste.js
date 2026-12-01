@@ -4,6 +4,8 @@ const CLE = 'digiscreen_werkzeugleiste'
 const HAUT_MIN = 52
 // Abstand des Zeigers vom unteren Rand, ab dem sich die Leiste waagrecht legt
 const ZONE_BAS = 36
+// So weit (px) muss man über den unteren Anschlag hinausziehen, damit sich die Leiste waagrecht legt
+const UEBERZUG = 40
 
 export default {
 	data () {
@@ -126,7 +128,18 @@ export default {
 				return
 			}
 			const y = event.clientY - this.outilsGeste.dy
-			if (event.clientY >= bas - ZONE_BAS) {
+			// Waagrecht legen, wenn der Zeiger den unteren Rand erreicht oder die Leiste unten anstößt
+			// und danach noch ein Stück weiter nach unten gezogen wird (die hohe Leiste stößt an, lange bevor der Zeiger unten ist)
+			if (y > bas - element.offsetHeight) {
+				if (this.outilsGeste.anschlag === undefined || this.outilsGeste.anschlag === null) {
+					this.outilsGeste.anschlag = event.clientY
+				}
+				this.outilsGeste.anschlag = Math.min(this.outilsGeste.anschlag, event.clientY)
+			} else {
+				this.outilsGeste.anschlag = null
+			}
+			const ueberzogen = this.outilsGeste.anschlag !== null && this.outilsGeste.anschlag !== undefined && event.clientY > this.outilsGeste.anschlag + UEBERZUG
+			if (event.clientY >= bas - ZONE_BAS || ueberzogen) {
 				// Zeiger am unteren Rand: Leiste waagrecht in eine Zeile legen.
 				// (Nur der Zeiger zählt, nicht die Unterkante der Leiste – sonst ließe sich die hohe Leiste
 				// kaum in die untere Bildschirmhälfte schieben.)
@@ -156,6 +169,7 @@ export default {
 					this.outilsGeste.refY = event.clientY
 				} else {
 					// Senkrecht aufstellen, Griff unter dem Zeiger (oben begrenzt durch outilsBegrenzer)
+					this.outilsGeste.anschlag = event.clientY
 					this.outilsGeste.dy = rectGriff ? (rectGriff.top - rect.top) + rectGriff.height / 2 : 10
 					y = event.clientY - this.outilsGeste.dy
 				}
