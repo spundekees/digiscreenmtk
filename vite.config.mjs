@@ -16,6 +16,8 @@ export default defineConfig(({ mode }) => {
 		const echapperStr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 		umami = '<script defer crossorigin src="' + echapperStr(process.env.VITE_UMAMI_SCRIPT_URL) + '" data-website-id="' + echapperStr(process.env.VITE_UMAMI_WEBSITE_ID) + '"></script>'
 	}
+	// Adresse für die Link-Vorschau (og:url, og:image): Testseite auf GitHub Pages oder digiscreen-mtk.de
+	const seitenUrl = process.env.GITHUB_ACTIONS === 'true' ? 'https://spundekees.github.io/digiscreenmtk/' : 'https://digiscreen-mtk.de/'
 	let dossierSortie = ''
 	return {
 		base: './',
@@ -25,7 +27,7 @@ export default defineConfig(({ mode }) => {
 				name: 'injecter-donnees-html',
 				transformIndexHtml: {
 					order: 'pre',
-					handler: (html) => html.replace('<%- umami %>', umami)
+					handler: (html) => html.replace('<%- umami %>', umami).replaceAll('%SEITEN_URL%', seitenUrl)
 				}
 			},
 			{
