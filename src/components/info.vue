@@ -17,7 +17,8 @@
 		</div>
 		<div id="hub" :class="{'ouvert': hub}" role="dialog" aria-modal="true" aria-label="Le Hub by La Digitale" :inert="!hub || null">
 			<button type="button" :title="$t('fermer')" :aria-label="$t('fermer')" @click="fermerHub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#fff" width="36px" height="36px" aria-hidden="true"><path d="M0 0h24v24H0z" fill="none"/><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
-			<iframe src="https://ladigitale.dev/hub.html" title="Le Hub by La Digitale"></iframe>
+			<!-- Erst nach Klick laden: sonst erfährt ladigitale.dev bei jedem Öffnen von „Über“ die IP-Adresse -->
+			<iframe src="https://ladigitale.dev/hub.html" title="Le Hub by La Digitale" v-if="hubGeladen"></iframe>
 		</div>
 	</div>
 </template>
@@ -29,6 +30,7 @@ export default {
 	data () {
 		return {
 			hub: false,
+			hubGeladen: false,
 			elementPrecedent: null,
 			version: app_version
 		}
@@ -62,6 +64,7 @@ export default {
 		},
 		ouvrirHub () {
 			this.elementPrecedent = (document.activeElement || document.body)
+			this.hubGeladen = true
 			this.hub = true
 			this.$nextTick(() => {
 				document.querySelector('#hub button')?.focus()

@@ -14,7 +14,7 @@
 			</div>
 		</div>
 		<div class="conteneur panneau-iframe large" v-else>
-			<iframe :title="titre || $t('contenuIntegre')" :src="iframe" allow="autoplay; fullscreen" crossorigin></iframe>
+			<iframe :title="titre || $t('contenuIntegre')" :src="iframe" allow="autoplay; fullscreen" crossorigin v-if="iframe !== '' && (statut !== 'min' || iframeGeladen)"></iframe>
 		</div>
 		<div class="conteneur-droite" :class="{'masque': mode === 'lecture'}" />
 		<div class="conteneur-bas" :class="{'masque': mode === 'lecture'}" />
@@ -59,10 +59,17 @@ export default {
 			donnees: { w: 0, h: 0, x: 0, y: 0 },
 			lien: '',
 			iframe: '',
-			chargementIframe: false
+			chargementIframe: false,
+			iframeGeladen: false
 		}
 	},
 	watch: {
+		statut (valeur) {
+			// Eingeklappte Fenster laden fremde Inhalte erst beim ersten Aufklappen (Datenschutz)
+			if (valeur !== 'min') {
+				this.iframeGeladen = true
+			}
+		},
 		chargementIframe (valeur) {
 			if (valeur) this.annoncer(this.$t('chargementEnCours'))
 		},
@@ -75,9 +82,11 @@ export default {
 	},
 	created () {
 		this.definirCaracteristiques('contenuIntegre')
+		this.iframeGeladen = this.statut !== 'min'
 		if (this.panneau.contenu !== '') {
 			this.lien = this.panneau.contenu.lien
-			this.iframe = this.panneau.contenu.iframe
+			// Nur http(s)-Adressen einbetten (keine javascript:-Adressen aus Tafeldateien)
+			this.iframe = this.verifierURL(this.panneau.contenu.iframe) ? this.panneau.contenu.iframe : ''
 		}
 		if (this.mode === 'lecture') {
 			this.redimensionnement = true
@@ -102,56 +111,64 @@ export default {
 				this.lien = matchesLien ? (matchesLien.map(x => x.replace(/.*src="([^"]*)".*/, '$1'))[0] ?? this.lien) : this.lien
 			}
 			if (this.verifierURL(this.lien) === true) {
-				this.chargementIframe = true
-				const xhr = new XMLHttpRequest()
-				xhr.onload = () => {
-					if (xhr.status === 200) {
-						let donnees
-						try {
-							donnees = JSON.parse(xhr.responseText)
-						} catch {
-							this.chargementIframe = false
-							this.iframe = this.lien
-							return
-						}
-						if (donnees.hasOwnProperty('error')) {
-							this.iframe = this.lien
-						} else if (donnees.provider_name.toLowerCase() === 'learningapps.org') {
-							donnees.html = donnees.html.replace('http://LearningApps.org', 'https://learningapps.org')
-							this.iframe = (donnees.html.match(/<iframe [^>]*src="[^"]*"[^>]*>/g) ?? []).map(x => x.replace(/.*src="([^"]*)".*/, '$1'))[0] ?? this.lien
-						} else {
-							this.iframe = (donnees.html.match(/<iframe [^>]*src="[^"]*"[^>]*>/g) ?? []).map(x => x.replace(/.*src="([^"]*)".*/, '$1'))[0] ?? this.lien
-						}
-						this.mode = 'lecture'
-						this.redimensionnement = true
-						this.chargementIframe = false
-						if (this.donnees.w > 0 && this.donnees.h > 0) {
-							this.w = this.donnees.w
-							this.h = this.donnees.h
-						} else {
-							this.w = 50
-							this.h = 40
-						}
-						if (this.donnees.x > 0 && this.donnees.y > 0) {
-							this.x = this.donnees.x
-							this.y = this.donnees.y
-						}
-						this.$nextTick(() => {
-							document.querySelector('#' + this.id)?.focus()
-						})
-						this.positionner()
-					} else {
-						this.chargementIframe = false
-						this.iframe = this.lien
-					}
+				// Einbett-Adresse direkt im Browser bestimmen (früher über noembed.com in den USA, dorthin geht nun nichts mehr)
+				this.iframe = this.einbettAdresse(this.lien)
+				this.mode = 'lecture'
+				this.redimensionnement = true
+				this.chargementIframe = false
+				if (this.donnees.w > 0 && this.donnees.h > 0) {
+					this.w = this.donnees.w
+					this.h = this.donnees.h
+				} else {
+					this.w = 50
+					this.h = 40
 				}
-				xhr.onerror = () => {
-					this.chargementIframe = false
-					this.iframe = this.lien
+				if (this.donnees.x > 0 && this.donnees.y > 0) {
+					this.x = this.donnees.x
+					this.y = this.donnees.y
 				}
-				xhr.open('GET', 'https://noembed.com/embed?url=' + encodeURIComponent(this.lien), true)
-				xhr.send()
+				this.$nextTick(() => {
+					document.querySelector('#' + this.id)?.focus()
+				})
+				this.positionner()
 			}
+		},
+		einbettAdresse (lien) {
+			// Bekannte Dienste in ihre Einbett-Adresse umwandeln, alles andere unverändert einbetten
+			let url
+			try {
+				url = new URL(lien)
+			} catch {
+				return lien
+			}
+			const host = url.hostname.replace(/^(www\.|m\.)/, '').toLowerCase()
+			const id = (wert) => (wert || '').replace(/[^A-Za-z0-9_-]/g, '')
+			if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
+				const teile = url.pathname.split('/').filter(Boolean)
+				const video = url.searchParams.get('v') || (['embed', 'shorts', 'live'].includes(teile[0]) ? teile[1] : '')
+				if (id(video)) {
+					return 'https://www.youtube-nocookie.com/embed/' + id(video)
+				}
+			} else if (host === 'youtu.be') {
+				const video = id(url.pathname.split('/')[1])
+				if (video) {
+					return 'https://www.youtube-nocookie.com/embed/' + video
+				}
+			} else if (host === 'vimeo.com') {
+				const video = url.pathname.split('/').find(teil => /^\d+$/.test(teil))
+				if (video) {
+					return 'https://player.vimeo.com/video/' + video
+				}
+			} else if (host === 'dailymotion.com') {
+				const treffer = url.pathname.match(/\/video\/([A-Za-z0-9]+)/)
+				if (treffer) {
+					return 'https://www.dailymotion.com/embed/video/' + treffer[1]
+				}
+			} else if (host === 'learningapps.org') {
+				url.protocol = 'https:'
+				return url.href
+			}
+			return url.href
 		}
 	}
 }

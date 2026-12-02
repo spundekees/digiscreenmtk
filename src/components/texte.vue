@@ -71,7 +71,7 @@ export default {
 	created () {
 		this.definirCaracteristiques('texte')
 		if (typeof this.panneau.contenu === 'object' && this.panneau.contenu.constructor === Object) {
-			this.texte = this.panneau.contenu.texte
+			this.texte = DOMPurify.sanitize(this.panneau.contenu.texte)
 			if (this.panneau.contenu.hasOwnProperty('fonte')) {
 				this.fonte = this.panneau.contenu.fonte
 			}

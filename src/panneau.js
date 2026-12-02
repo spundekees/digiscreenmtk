@@ -134,7 +134,7 @@ export default {
 					if (Object.keys(this.dimensions).length === 0) {
 						this.dimensions = { w: this.w, h: this.h, x: this.x, y: this.y }
 					}
-					panneau.setHeaderTitle(this.titre)
+					panneau.setHeaderTitle(this.titelAlsText(this.titre))
 					panneau.resizeit('disable')
 					if (this.mode === 'edition' && modulesAvecMaxLecture.includes(this.panneau.type)) {
 						panneau.setControlStatus('maximize', 'hide')
@@ -615,7 +615,7 @@ export default {
 			const titre = input ? input.value : ''
 			if (titre) {
 				this.titre = titre
-				document.querySelector('#' + this.id).setHeaderTitle(titre)
+				document.querySelector('#' + this.id).setHeaderTitle(this.titelAlsText(titre))
 				this.app.fermerModalePanneau()
 			}
 		},
@@ -825,6 +825,10 @@ export default {
 		convertirRem (valeur) {
 			const taille = window.getComputedStyle(document.querySelector('html'), null).getPropertyValue('font-size')
 			return typeof valeur !== 'undefined' && valeur > 0 ? parseFloat(taille) * valeur : parseFloat(taille)
+		},
+		titelAlsText (titre) {
+			// jsPanel setzt Titel als HTML: Sonderzeichen maskieren, damit Titel aus Tafeldateien kein HTML/Skript einschleusen
+			return String(titre ?? '').replace(/[&<>"']/g, zeichen => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', '\'': '&#39;' }[zeichen]))
 		},
 		verifierURL (lien) {
 			let url

@@ -82,9 +82,10 @@ export default {
 	created () {
 		this.definirCaracteristiques('lien')
 		if (this.panneau.contenu !== '') {
-			this.lien = this.panneau.contenu.lien
+			// Nur http(s)-Adressen übernehmen (keine javascript:-Links aus Tafeldateien)
+			this.lien = this.verifierURL(this.panneau.contenu.lien) ? this.panneau.contenu.lien : ''
 			this.titreLien = this.panneau.contenu.titreLien
-			if (this.panneau.contenu.hasOwnProperty('icone') && !this.panneau.contenu.icone.includes('ladigitale.dev/favicons')) {
+			if (this.panneau.contenu.hasOwnProperty('icone') && !this.panneau.contenu.icone.includes('ladigitale.dev/favicons') && (this.panneau.contenu.icone === 'defaut' || /^(data:image\/|https:\/\/)/.test(this.panneau.contenu.icone))) {
 				this.icone = this.panneau.contenu.icone
 			}
 		}
