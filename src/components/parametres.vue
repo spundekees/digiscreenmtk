@@ -163,8 +163,13 @@
 								<input type="checkbox" :checked="masquerModulesActives" @change="masquerModulesActives = $event.target.checked">
 								<span>{{ $t('masquerModulesActives') }}</span>
 							</label>
+							<div class="sortierung-module" role="radiogroup" :aria-label="$t('moduleSortieren')">
+								<span class="libelle-sortierung" aria-hidden="true">{{ $t('moduleSortieren') }}:</span>
+								<button type="button" role="radio" v-for="art in ['standard', 'az', 'aktiv']" :key="'sort_' + art" :aria-checked="sortierungModule === art ? 'true' : 'false'" :class="{ aktiv: sortierungModule === art }" @click="sortierungModule = art">{{ $t('moduleSortieren_' + art) }}</button>
+							</div>
 						</div>
 						<div class="module" v-for="module in modulesFiltres" :key="module.valeur">
+							<span class="icone-module" aria-hidden="true"><NavIcone :name="module.valeur" /></span>
 							<span class="nom-module">{{ definirLibelleModule(module) }}<small class="info-module">{{ $t('info_' + module.valeur.replace(/-/g, '_')) }}</small></span>
 							<label class="interrupteur">
 								<input :id="module.id" type="checkbox" role="switch" :aria-label="definirLibelleModule(module)" :value="module.valeur" :checked="app.modules.includes(module.valeur)" @change="modifierModule">
@@ -180,6 +185,7 @@
 						<draggable :list="app.modules" handle=".poignee" @end="app.enregistrerOrdreModules()">
 							<div class="module-ordre" role="listitem" v-for="(valeur, index) in app.modules" :key="valeur">
 								<span class="poignee" aria-hidden="true"><i class="material-icons">drag_indicator</i></span>
+								<span class="icone-module klein" aria-hidden="true"><NavIcone :name="valeur" /></span>
 								<span class="nom">{{ libelleModuleValeur(valeur) }}</span>
 								<button type="button" :title="$t('deplacerAvant')" :aria-label="$t('deplacerAvant') + ': ' + libelleModuleValeur(valeur)" :disabled="index === 0" @click="app.deplacerModule(valeur, index - 1)"><i class="material-icons" aria-hidden="true">arrow_upward</i></button>
 								<button type="button" :title="$t('deplacerApres')" :aria-label="$t('deplacerApres') + ': ' + libelleModuleValeur(valeur)" :disabled="index === app.modules.length - 1" @click="app.deplacerModule(valeur, index + 1)"><i class="material-icons" aria-hidden="true">arrow_downward</i></button>
@@ -211,6 +217,7 @@
 import { VueDraggableNext } from 'vue-draggable-next'
 import imagesLoaded from 'imagesloaded'
 import pdfFond from './pdfFond.js'
+import NavIcone from './NavIcone.vue'
 
 const listeModules = Object.freeze([
 	{ id: 'module_codeqr', valeur: 'codeqr', cle: 'codeqr' },
@@ -269,6 +276,7 @@ export default {
 	mixins: [pdfFond],
 	inject: ['app'],
 	components: {
+		NavIcone,
 		draggable: VueDraggableNext
 	},
 	props: {
@@ -285,17 +293,32 @@ export default {
 			confirmation: false,
 			lienDgs: '',
 			filtreModules: '',
-			masquerModulesActives: false
+			masquerModulesActives: false,
+			sortierungModule: 'standard'
 		}
 	},
 	computed: {
 		modulesFiltres () {
 			const filtre = this.normaliser(this.filtreModules.trim())
-			return listeModules.filter((module) => {
+			const liste = listeModules.filter((module) => {
 				if (this.masquerModulesActives && this.app.modules.includes(module.valeur)) {
 					return false
 				}
 				return filtre === '' || this.normaliser(this.definirLibelleModule(module)).includes(filtre) || module.valeur.includes(filtre)
+			})
+			if (this.sortierungModule === 'standard') {
+				return liste
+			}
+			// A–Z nach angezeigtem Namen; „Aktive zuerst“: eingeschaltete Module oben, jeweils alphabetisch
+			const vergleich = (a, b) => this.definirLibelleModule(a).localeCompare(this.definirLibelleModule(b), this.$i18n.locale, { sensitivity: 'base' })
+			return [...liste].sort((a, b) => {
+				if (this.sortierungModule === 'aktiv') {
+					const unterschied = Number(this.app.modules.includes(b.valeur)) - Number(this.app.modules.includes(a.valeur))
+					if (unterschied !== 0) {
+						return unterschied
+					}
+				}
+				return vergleich(a, b)
 			})
 		},
 		messageModules () {
@@ -974,8 +997,70 @@ export default {
 
 .menu .modules .module .nom-module {
 	display: flex;
+	flex: 1;
 	flex-direction: column;
 	padding-right: 1rem;
+}
+
+.menu .icone-module {
+	display: flex;
+	flex: none;
+	justify-content: center;
+	align-items: center;
+	width: 4rem;
+	height: 4rem;
+	margin-right: 1.2rem;
+	background: #fff;
+	border: 1px solid #dfe6e6;
+	border-radius: 0.6rem;
+}
+
+.menu .icone-module .nav-icone {
+	width: 2.8rem;
+	height: 2.8rem;
+}
+
+.menu .icone-module.klein {
+	width: 3rem;
+	height: 3rem;
+	margin-right: 0.2rem;
+}
+
+.menu .icone-module.klein .nav-icone {
+	width: 2.2rem;
+	height: 2.2rem;
+}
+
+.menu .modules .filtres-modules .sortierung-module {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: 1.4rem;
+}
+
+.menu .modules .filtres-modules .sortierung-module .libelle-sortierung {
+	margin-right: 0.3rem;
+}
+
+.menu .modules .filtres-modules .sortierung-module button {
+	padding: 0.4rem 1rem;
+	font-size: 1.3rem;
+	color: #001d1d;
+	background: #fff;
+	border: 1px solid #00ced1;
+	border-radius: 2rem;
+	cursor: pointer;
+}
+
+.menu .modules .filtres-modules .sortierung-module button.aktiv {
+	font-weight: 700;
+	background: #00ced1;
+}
+
+.menu .modules .filtres-modules .sortierung-module button:focus-visible {
+	outline: 2px solid #001d1d;
+	outline-offset: 2px;
 }
 
 .menu .modules .module .info-module {
