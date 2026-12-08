@@ -155,6 +155,14 @@
 					<label>{{ $t('modules') }}</label>
 					<div class="modules" role="group" :aria-label="$t('activerDesactiverModules')">
 						<div class="filtres-modules">
+							<label class="reihenfolge-aendern">
+								<span class="interrupteur">
+									<input type="checkbox" role="switch" :checked="reihenfolgeAendern" @change="reihenfolgeAendern = $event.target.checked">
+									<span class="curseur" />
+								</span>
+								<span>{{ $t('reihenfolgeAendern') }}</span>
+							</label>
+							<template v-if="!reihenfolgeAendern">
 							<div class="champ-recherche-modules">
 								<input ref="rechercheModules" type="search" :value="filtreModules" @input="filtreModules = $event.target.value" @keydown.esc="gererEchapRechercheModules" :placeholder="$t('rechercherModule')" :aria-label="$t('rechercherModule')">
 								<button type="button" class="reinitialiser-recherche" :title="$t('reinitialiser')" :aria-label="$t('reinitialiser')" @click="reinitialiserFiltreModules" v-show="filtreModules !== ''"><i class="material-icons" aria-hidden="true">close</i></button>
@@ -167,7 +175,10 @@
 								<span class="libelle-sortierung" aria-hidden="true">{{ $t('moduleSortieren') }}:</span>
 								<button type="button" role="radio" v-for="art in ['standard', 'az', 'aktiv']" :key="'sort_' + art" :aria-checked="sortierungModule === art ? 'true' : 'false'" :class="{ aktiv: sortierungModule === art }" @click="sortierungModule = art">{{ $t('moduleSortieren_' + art) }}</button>
 							</div>
+							</template>
+							<p class="aide-ordre-modules" v-else>{{ $t('ordreModulesAide') }}</p>
 						</div>
+						<template v-if="!reihenfolgeAendern">
 						<div class="module" v-for="module in modulesFiltres" :key="module.valeur">
 							<span class="icone-module" aria-hidden="true"><NavIcone :name="module.valeur" /></span>
 							<span class="nom-module">{{ definirLibelleModule(module) }}<small class="info-module">{{ $t('info_' + module.valeur.replace(/-/g, '_')) }}</small></span>
@@ -177,22 +188,23 @@
 							</label>
 						</div>
 						<p class="aucun-module" role="status">{{ messageModules }}</p>
+						</template>
+						<template v-else>
+							<div class="ordre-modules" role="list" :aria-label="$t('ordreModules')">
+								<draggable :list="app.modules" handle=".poignee" @end="app.enregistrerOrdreModules()">
+									<div class="module module-ordre" role="listitem" v-for="(valeur, index) in app.modules" :key="'ordre_' + valeur">
+										<span class="poignee" aria-hidden="true"><i class="material-icons">drag_indicator</i></span>
+										<span class="icone-module" aria-hidden="true"><NavIcone :name="valeur" /></span>
+										<span class="nom-module">{{ libelleModuleValeur(valeur) }}<small class="info-module">{{ $t('info_' + valeur.replace(/-/g, '_')) }}</small></span>
+										<button type="button" :title="$t('deplacerAvant')" :aria-label="$t('deplacerAvant') + ': ' + libelleModuleValeur(valeur)" :disabled="index === 0" @click="app.deplacerModule(valeur, index - 1)"><i class="material-icons" aria-hidden="true">arrow_upward</i></button>
+										<button type="button" :title="$t('deplacerApres')" :aria-label="$t('deplacerApres') + ': ' + libelleModuleValeur(valeur)" :disabled="index === app.modules.length - 1" @click="app.deplacerModule(valeur, index + 1)"><i class="material-icons" aria-hidden="true">arrow_downward</i></button>
+									</div>
+								</draggable>
+							</div>
+							<button type="button" class="bouton" @click="app.reinitialiserOrdreModules()">{{ $t('ordreModulesStandard') }}</button>
+						</template>
 					</div>
 
-					<label id="libelle-ordre-modules">{{ $t('ordreModules') }}</label>
-					<p class="aide-ordre-modules">{{ $t('ordreModulesAide') }}</p>
-					<div class="ordre-modules" role="list" aria-labelledby="libelle-ordre-modules">
-						<draggable :list="app.modules" handle=".poignee" @end="app.enregistrerOrdreModules()">
-							<div class="module-ordre" role="listitem" v-for="(valeur, index) in app.modules" :key="valeur">
-								<span class="poignee" aria-hidden="true"><i class="material-icons">drag_indicator</i></span>
-								<span class="icone-module klein" aria-hidden="true"><NavIcone :name="valeur" /></span>
-								<span class="nom">{{ libelleModuleValeur(valeur) }}</span>
-								<button type="button" :title="$t('deplacerAvant')" :aria-label="$t('deplacerAvant') + ': ' + libelleModuleValeur(valeur)" :disabled="index === 0" @click="app.deplacerModule(valeur, index - 1)"><i class="material-icons" aria-hidden="true">arrow_upward</i></button>
-								<button type="button" :title="$t('deplacerApres')" :aria-label="$t('deplacerApres') + ': ' + libelleModuleValeur(valeur)" :disabled="index === app.modules.length - 1" @click="app.deplacerModule(valeur, index + 1)"><i class="material-icons" aria-hidden="true">arrow_downward</i></button>
-							</div>
-						</draggable>
-					</div>
-					<button type="button" class="bouton" @click="app.reinitialiserOrdreModules()">{{ $t('ordreModulesStandard') }}</button>
 				</div>
 			</div>
 		</div>
@@ -294,7 +306,8 @@ export default {
 			lienDgs: '',
 			filtreModules: '',
 			masquerModulesActives: false,
-			sortierungModule: 'standard'
+			sortierungModule: 'standard',
+			reihenfolgeAendern: false
 		}
 	},
 	computed: {
@@ -1082,12 +1095,34 @@ export default {
 
 .menu .ordre-modules .module-ordre {
 	display: flex;
+	justify-content: flex-start;
 	align-items: center;
-	gap: 0.6rem;
-	padding: 0.4rem 0.6rem;
-	margin-bottom: 0.4rem;
+	gap: 0.4rem;
+	padding: 0.6rem 0.6rem;
+	margin-bottom: 0.6rem;
 	background: #f3f6f6;
 	border-radius: 0.6rem;
+}
+
+.menu .modules .filtres-modules .aide-ordre-modules {
+	margin: 0;
+	font-size: 1.3rem;
+	line-height: 1.4;
+	color: #5a6b6b;
+}
+
+.menu .modules .filtres-modules .reihenfolge-aendern {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	font-size: 1.4rem;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.menu .modules .filtres-modules .reihenfolge-aendern .interrupteur {
+	position: relative;
+	flex: none;
 }
 
 .menu .ordre-modules .module-ordre .poignee {
@@ -1113,14 +1148,14 @@ export default {
 	cursor: default;
 }
 
-.menu .modules .module .interrupteur {
+.menu .modules .interrupteur {
 	position: relative;
 	display: inline-block;
 	width: 6rem;
 	height: 3rem;
 }
 
-.menu .modules .module .interrupteur input {
+.menu .modules .interrupteur input {
 	position: absolute;
 	opacity: 0;
 	width: 0;
@@ -1128,12 +1163,12 @@ export default {
 	margin: 0;
 }
 
-.menu .modules .module .interrupteur:has(> input:focus-visible) {
+.menu .modules .interrupteur:has(> input:focus-visible) {
 	outline: 2px solid #ed5b00;
 	outline-offset: 1px;
 }
 
-.menu .modules .module .interrupteur .curseur {
+.menu .modules .interrupteur .curseur {
 	position: absolute;
 	cursor: pointer;
 	top: 0;
@@ -1144,7 +1179,7 @@ export default {
 	transition: 0.3s;
 }
 
-.menu .modules .module .interrupteur .curseur::before {
+.menu .modules .interrupteur .curseur::before {
 	position: absolute;
 	content: '';
 	height: 2.2rem;
@@ -1155,15 +1190,15 @@ export default {
 	transition: 0.3s;
 }
 
-.menu .modules .module .interrupteur input:checked + .curseur {
+.menu .modules .interrupteur input:checked + .curseur {
 	background-color: #00ced1;
 }
 
-.menu .modules .module .interrupteur input:focus + .curseur {
+.menu .modules .interrupteur input:focus + .curseur {
 	box-shadow: 0 0 1px #00ced1;
 }
 
-.menu .modules .module .interrupteur input:checked + .curseur::before {
+.menu .modules .interrupteur input:checked + .curseur::before {
 	transform: translateX(2.6rem);
 }
 </style>
